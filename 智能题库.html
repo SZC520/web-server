@@ -1,0 +1,2642 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学星河 | AI智能题库系统</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #7209b7;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --dark: #1a1b41;
+            --light: #f8f9fa;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --border: rgba(67, 97, 238, 0.1);
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7ff 0%, #e3e9ff 100%);
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* 渐变背景装饰 */
+        .gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 10% 20%, rgba(67, 97, 238, 0.05) 0%, transparent 20%),
+                        radial-gradient(circle at 90% 80%, rgba(248, 37, 133, 0.05) 0%, transparent 20%),
+                        radial-gradient(circle at 50% 50%, rgba(76, 201, 240, 0.03) 0%, transparent 30%);
+        }
+        
+        /* 导航栏 */
+        .main-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            height: 70px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-icon i {
+            color: white;
+            font-size: 18px;
+        }
+        
+        .logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+        
+        .nav-item {
+            margin: 0 5px;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 12px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+            background: rgba(67, 97, 238, 0.08);
+        }
+        
+        /* 主内容区域 */
+        .main-content {
+            max-width: 1400px;
+            margin: 90px auto 40px;
+            padding: 0 40px;
+        }
+        
+        /* 页面标题 */
+        .page-header {
+            margin-bottom: 40px;
+        }
+        
+        .page-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+        
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+        
+        /* 三栏布局 */
+        .three-column-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr 1fr;
+            gap: 30px;
+        }
+        
+        /* 左侧筛选面板 */
+        .filter-panel {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        
+        .panel-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .panel-title i {
+            color: var(--primary);
+        }
+        
+        .filter-group {
+            margin-bottom: 25px;
+        }
+        
+        .filter-label {
+            display: block;
+            font-weight: 500;
+            color: #444;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        
+        .filter-select {
+            width: 100%;
+            padding: 14px 18px;
+            background: white;
+            border: 2px solid #eaeaea;
+            border-radius: 12px;
+            color: #333;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+        
+        /* 重置按钮区域 */
+        .reset-section {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 15px;
+            border: 1px solid rgba(248, 37, 133, 0.1);
+        }
+        
+        .reset-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .reset-title i {
+            color: #f72585;
+        }
+        
+        .reset-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .reset-btn {
+            padding: 12px 18px;
+            background: white;
+            border: 2px solid #eaeaea;
+            border-radius: 12px;
+            color: #666;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-align: left;
+        }
+        
+        .reset-btn:hover {
+            border-color: #f72585;
+            color: #f72585;
+            background: rgba(248, 37, 133, 0.05);
+        }
+        
+        .reset-btn i {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        .reset-btn:hover i {
+            opacity: 1;
+        }
+        
+        .reset-btn.warning {
+            background: rgba(248, 37, 133, 0.1);
+            border-color: rgba(248, 37, 133, 0.2);
+            color: #f72585;
+        }
+        
+        .reset-btn.warning:hover {
+            background: rgba(248, 37, 133, 0.2);
+        }
+        
+        /* 统计卡片 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.08), rgba(114, 9, 183, 0.08));
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(67, 97, 238, 0.1);
+        }
+        
+        .stat-value {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        /* 智能体区域 */
+        .ai-agent-panel {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .agent-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .agent-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .agent-avatar i {
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .agent-info h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 5px;
+        }
+        
+        .agent-status {
+            font-size: 0.85rem;
+            color: #28a745;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .agent-status i {
+            font-size: 0.6rem;
+        }
+        
+        /* 聊天区域 - 修改部分 */
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding-right: 10px;
+            max-height: 400px; /* 添加固定高度 */
+            min-height: 400px; /* 确保最小高度 */
+            border: 1px solid var(--border); /* 添加边框 */
+            border-radius: 12px; /* 圆角 */
+            padding: 15px; /* 内边距 */
+            background: rgba(255, 255, 255, 0.8); /* 半透明背景 */
+            
+            /* 自定义滚动条样式 */
+            scrollbar-width: thin; /* Firefox */
+            scrollbar-color: var(--primary) rgba(67, 97, 238, 0.1); /* Firefox */
+        }
+        
+        /* Webkit浏览器滚动条样式 (Chrome, Safari, Edge) */
+        .chat-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .chat-container::-webkit-scrollbar-track {
+            background: rgba(67, 97, 238, 0.05);
+            border-radius: 10px;
+        }
+        
+        .chat-container::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 10px;
+        }
+        
+        .chat-container::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+        }
+        
+        .chat-messages {
+            display: flex;
+            flex-direction: column;
+            gap: 15px; /* 减小间隙 */
+            min-height: 100%; /* 确保最小高度 */
+            padding-bottom: 10px; /* 底部内边距 */
+        }
+        
+        .message {
+            max-width: 85%;
+            padding: 15px; /* 减小内边距 */
+            border-radius: 15px; /* 减小圆角 */
+            line-height: 1.5;
+            font-size: 0.9rem; /* 减小字体 */
+            position: relative;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        .message.ai {
+            align-self: flex-start;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(114, 9, 183, 0.1));
+            color: #333;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .message.user {
+            align-self: flex-end;
+            background: var(--primary);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .message.system {
+            align-self: center;
+            background: rgba(76, 201, 240, 0.1);
+            color: var(--success);
+            font-size: 0.85rem; /* 减小字体 */
+            text-align: center;
+            max-width: 90%;
+            border: 1px solid rgba(76, 201, 240, 0.2);
+        }
+        
+        /* 滚动到底部指示器 */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: all 0.3s;
+            z-index: 10;
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+        }
+        
+        .scroll-indicator:hover {
+            opacity: 1;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(67, 97, 238, 0.4);
+        }
+        
+        .scroll-indicator.hidden {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+        }
+        
+        /* 输入区域 */
+        .input-area {
+            margin-top: auto;
+        }
+        
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .quick-action-btn {
+            padding: 10px 18px;
+            background: rgba(67, 97, 238, 0.08);
+            border: 2px solid rgba(67, 97, 238, 0.15);
+            border-radius: 12px;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .quick-action-btn:hover {
+            background: rgba(67, 97, 238, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .input-wrapper {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .message-input {
+            flex: 1;
+            padding: 16px 20px;
+            background: white;
+            border: 2px solid #eaeaea;
+            border-radius: 15px;
+            color: #333;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            resize: none;
+            min-height: 60px;
+            max-height: 120px;
+        }
+        
+        .message-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+        
+        .send-btn {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border: none;
+            border-radius: 15px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(67, 97, 238, 0.3);
+        }
+        
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* 生成的题目预览 */
+        .questions-preview {
+            margin-top: 25px;
+            padding: 25px;
+            background: rgba(67, 97, 238, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(67, 97, 238, 0.1);
+            display: none;
+        }
+        
+        .preview-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .preview-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: #222;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .preview-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        
+        .preview-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .preview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+        
+        .preview-difficulty {
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        .preview-content {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.5;
+            margin: 10px 0;
+        }
+        
+        .use-btn {
+            width: 100%;
+            padding: 10px;
+            background: rgba(67, 97, 238, 0.1);
+            border: 2px solid rgba(67, 97, 238, 0.2);
+            border-radius: 10px;
+            color: var(--primary);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .use-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* 控制按钮 */
+        .control-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .control-btn {
+            flex: 1;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(67, 97, 238, 0.3);
+        }
+        
+        .control-btn.secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .control-btn.secondary:hover {
+            background: rgba(67, 97, 238, 0.05);
+        }
+        
+        /* 右侧练习列表和错题本 */
+        .practice-panel {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .practice-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 15px;
+        }
+        
+        .practice-tab {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .practice-tab.active {
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+        }
+        
+        .practice-list {
+            flex: 1;
+            overflow-y: auto;
+            max-height: 500px;
+        }
+        
+        .question-item {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        
+        .question-item:hover {
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.1);
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        
+        .question-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .question-difficulty {
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-weight: 500;
+        }
+        
+        .difficulty-easy {
+            background: rgba(76, 201, 240, 0.1);
+            color: #4cc9f0;
+        }
+        
+        .difficulty-medium {
+            background: rgba(248, 37, 133, 0.1);
+            color: #f72585;
+        }
+        
+        .difficulty-hard {
+            background: rgba(114, 9, 183, 0.1);
+            color: #7209b7;
+        }
+        
+        .question-type {
+            font-size: 0.8rem;
+            color: #666;
+            background: #f5f5f5;
+            padding: 4px 10px;
+            border-radius: 15px;
+        }
+        
+        .question-content {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .question-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        
+        .action-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .action-btn.primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .action-btn.secondary {
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+        }
+        
+        .action-btn.warning {
+            background: rgba(248, 37, 133, 0.1);
+            color: #f72585;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+        
+        .empty-icon {
+            font-size: 3rem;
+            color: #eaeaea;
+            margin-bottom: 15px;
+        }
+        
+        /* 确认弹窗样式 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .modal-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #f72585, #7209b7);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-icon i {
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .modal-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #222;
+        }
+        
+        .modal-body {
+            margin-bottom: 30px;
+        }
+        
+        .modal-text {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .warning-text {
+            background: rgba(248, 37, 133, 0.1);
+            border: 1px solid rgba(248, 37, 133, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            color: #f72585;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .modal-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .modal-btn.cancel {
+            background: #f5f5f5;
+            color: #666;
+        }
+        
+        .modal-btn.cancel:hover {
+            background: #eaeaea;
+        }
+        
+        .modal-btn.confirm {
+            background: linear-gradient(135deg, #f72585, #7209b7);
+            color: white;
+        }
+        
+        .modal-btn.confirm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(248, 37, 133, 0.3);
+        }
+        
+        /* 加载动画 */
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(67, 97, 238, 0.1);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* 重置进度指示器 */
+        .reset-progress {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #eaeaea;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4361ee, #7209b7);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .three-column-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .preview-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .chat-container {
+                max-height: 350px;
+                min-height: 350px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 20px;
+            }
+            
+            .main-content {
+                padding: 0 20px;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .control-buttons {
+                flex-direction: column;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .practice-tabs {
+                flex-direction: column;
+            }
+            
+            .modal-content {
+                padding: 30px 20px;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+            
+            .chat-container {
+                max-height: 300px;
+                min-height: 300px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .filter-panel, .ai-agent-panel, .practice-panel {
+                padding: 20px;
+            }
+            
+            .quick-actions {
+                justify-content: center;
+            }
+            
+            .quick-action-btn {
+                flex: 1;
+                min-width: 120px;
+                text-align: center;
+            }
+            
+            .question-actions {
+                flex-direction: column;
+            }
+            
+            .chat-container {
+                max-height: 250px;
+                min-height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 渐变背景 -->
+    <div class="gradient-bg"></div>
+    
+    <!-- 确认弹窗 -->
+    <div class="modal-overlay" id="resetModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="modal-title" id="modalTitle">确认重置</div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-text" id="modalText">您确定要重置吗？此操作不可撤销。</div>
+                <div class="warning-text" id="modalWarning">
+                    <i class="fas fa-exclamation-circle"></i> 警告：重置后数据将永久丢失，请谨慎操作！
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn cancel" id="cancelReset">取消</button>
+                <button class="modal-btn confirm" id="confirmReset">确认重置</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 重置进度弹窗 -->
+    <div class="modal-overlay" id="resetProgressModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <div class="modal-title">正在重置...</div>
+            </div>
+            <div class="modal-body">
+                <div class="reset-progress" id="resetProgress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                    </div>
+                    <div class="modal-text" id="progressText">正在重置数据...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 导航栏 -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <span class="logo-text">数学星河</span>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link active">
+                        <i class="fas fa-brain"></i>
+                        <span>首页</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="智慧工坊.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span>智慧工坊</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="备考冲刺.html" class="nav-link">
+                        <i class="fas fa-book"></i>
+                        <span>备考冲刺</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="学习社区.html" class="nav-link">
+                        <i class="fas fa-user-circle"></i>
+                        <span>学习社区</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- 主内容 -->
+    <div class="main-content">
+        <!-- 页面标题 -->
+        <div class="page-header">
+            <h1 class="page-title">高中数学智能题库</h1>
+            <p class="page-subtitle">海量题库 + AI智能推荐，个性化学习路径，全面提升数学能力</p>
+        </div>
+        
+        <!-- 三栏布局 -->
+        <div class="three-column-layout">
+            <!-- 左侧筛选面板 -->
+            <div class="filter-panel">
+                <h2 class="panel-title">
+                    <i class="fas fa-sliders-h"></i>
+                    智能筛选与推荐
+                </h2>
+                
+                <div class="filter-group">
+                    <label class="filter-label">知识点</label>
+                    <select class="filter-select" id="knowledge-select">
+                        <option value="all">全部知识点</option>
+                        <option value="function">函数与导数</option>
+                        <option value="trigonometry">三角函数</option>
+                        <option value="sequence">数列</option>
+                        <option value="inequality">不等式</option>
+                        <option value="geometry">立体几何</option>
+                        <option value="analytic">解析几何</option>
+                        <option value="probability">概率与统计</option>
+                        <option value="calculus">导数初步</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label class="filter-label">难度</label>
+                    <select class="filter-select" id="difficulty-select">
+                        <option value="all">全部难度</option>
+                        <option value="easy">基础</option>
+                        <option value="medium">中等</option>
+                        <option value="hard">进阶</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label class="filter-label">题型</label>
+                    <select class="filter-select" id="type-select">
+                        <option value="all">全部题型</option>
+                        <option value="choice">选择题</option>
+                        <option value="fill">填空题</option>
+                        <option value="answer">解答题</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label class="filter-label">题目数量</label>
+                    <select class="filter-select" id="count-select">
+                        <option value="5">5题</option>
+                        <option value="10" selected>10题</option>
+                        <option value="20">20题</option>
+                        <option value="30">30题</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label class="filter-label">AI推荐模式</label>
+                    <select class="filter-select" id="ai-mode">
+                        <option value="weak">薄弱知识点突破</option>
+                        <option value="exam">高考高频考点</option>
+                        <option value="mistake">错题重做</option>
+                        <option value="random">随机挑战</option>
+                        <option value="simulate">模拟考试</option>
+                    </select>
+                </div>
+                
+                <!-- 统计卡片 -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="total-questions">156</div>
+                        <div class="stat-label">总练习题目</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="correct-rate">77%</div>
+                        <div class="stat-label">正确率</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="wrong-count">36</div>
+                        <div class="stat-label">错题数量</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="study-time">245</div>
+                        <div class="stat-label">学习时长(分钟)</div>
+                    </div>
+                </div>
+                
+                <!-- 重置功能区域 -->
+                <div class="reset-section">
+                    <div class="reset-title">
+                        <i class="fas fa-redo-alt"></i>
+                        数据重置
+                    </div>
+                    <div class="reset-buttons">
+                        <button class="reset-btn" id="reset-stats-btn">
+                            <span>重置统计数据</span>
+                            <i class="fas fa-chart-bar"></i>
+                        </button>
+                        <button class="reset-btn" id="reset-chat-btn">
+                            <span>清空聊天记录</span>
+                            <i class="fas fa-comments"></i>
+                        </button>
+                        <button class="reset-btn" id="reset-practice-btn">
+                            <span>清空练习数据</span>
+                            <i class="fas fa-book"></i>
+                        </button>
+                        <button class="reset-btn warning" id="reset-all-btn">
+                            <span>重置全部数据</span>
+                            <i class="fas fa-bomb"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 控制按钮 -->
+                <div class="control-buttons">
+                    <button class="control-btn" id="generate-btn">
+                        <i class="fas fa-robot"></i>
+                        AI智能组题
+                    </button>
+                    <button class="control-btn secondary" id="practice-history-btn" onclick="window.open('http://127.0.0.1:5500/%E7%BB%83%E4%B9%A0%E5%8E%86%E5%8F%B2.html', '_blank')">
+                        <i class="fas fa-history"></i>
+                        练习历史
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 中间AI智能体面板 -->
+            <div class="ai-agent-panel">
+                <div class="agent-header">
+                    <div class="agent-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="agent-info">
+                        <h3>数学星河AI导师</h3>
+                        <div class="agent-status">
+                            <i class="fas fa-circle"></i>
+                            在线 - 已连接扣子智能体
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 聊天区域 - 添加滚动指示器 -->
+                <div class="chat-container" id="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <!-- 初始欢迎消息 -->
+                        <div class="message ai">
+                            <strong>你好！我是你的数学AI导师 👋</strong><br><br>
+                            我可以为你：<br>
+                            • <strong>智能组题</strong> - 生成个性化练习题<br>
+                            • <strong>分析薄弱点</strong> - 找出知识盲区<br>
+                            • <strong>定制学习计划</strong> - 规划高效路径<br>
+                            • <strong>解答数学疑问</strong> - 随时答疑解惑<br><br>
+                            告诉我你的需求，或点击下面的快捷指令开始学习！
+                        </div>
+                    </div>
+                    <!-- 滚动到底部指示器 -->
+                    <div class="scroll-indicator hidden" id="scroll-indicator" title="滚动到底部">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                
+                <!-- 快捷指令 -->
+                <div class="quick-actions">
+                    <button class="quick-action-btn" data-action="generate-easy">
+                        生成基础练习题
+                    </button>
+                    <button class="quick-action-btn" data-action="generate-medium">
+                        生成中等难度题
+                    </button>
+                    <button class="quick-action-btn" data-action="generate-hard">
+                        生成进阶挑战题
+                    </button>
+                    <button class="quick-action-btn" data-action="analyze-weakness">
+                        分析薄弱点
+                    </button>
+                    <button class="quick-action-btn" data-action="exam-practice" onclick="window.open('http://127.0.0.1:5500/%E6%A8%A1%E6%8B%9F%E8%80%83%E8%AF%95.html', '_blank')">
+                        模拟考试
+                    </button>
+                    <button class="quick-action-btn" data-action="explain-concept">
+                        讲解概念
+                    </button>
+                </div>
+                
+                <!-- 输入区域 -->
+                <div class="input-area">
+                    <div class="input-wrapper">
+                        <textarea class="message-input" id="message-input" 
+                                  placeholder="输入你的问题或学习需求..." 
+                                  rows="1"></textarea>
+                        <button class="send-btn" id="send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 生成的题目预览 -->
+                <div class="questions-preview" id="questions-preview">
+                    <div class="preview-header">
+                        <div class="preview-title">
+                            <i class="fas fa-lightbulb"></i>
+                            AI智能生成的题目
+                        </div>
+                        <button class="use-btn" id="use-all-btn" style="width: auto; padding: 8px 16px;">
+                            使用全部题目
+                        </button>
+                    </div>
+                    <div class="preview-grid" id="preview-grid">
+                        <!-- 题目预览卡片将动态生成 -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 右侧练习列表和错题本 -->
+            <div class="practice-panel">
+                <div class="practice-tabs">
+                    <button class="practice-tab active" data-tab="practice-list">练习列表</button>
+                    <button class="practice-tab" data-tab="wrong-questions">错题本</button>
+                    <button class="practice-tab" data-tab="bookmarked">收藏题目</button>
+                </div>
+                
+                <div class="practice-list">
+                    <!-- 练习列表 -->
+                    <div id="practice-list-content">
+                        <div class="question-item">
+                            <div class="question-header">
+                                <h4 style="color: #222; font-size: 1rem;">函数与导数综合题</h4>
+                                <span class="question-type">选择题</span>
+                            </div>
+                            <div class="question-meta">
+                                <span class="question-difficulty difficulty-medium">中等</span>
+                                <span style="font-size: 0.8rem; color: #666;">15分钟前</span>
+                            </div>
+                            <div class="question-content">
+                                已知函数f(x)=x³-3x+1，求函数在区间[-2,2]上的最大值和最小值。
+                            </div>
+                            <div class="question-actions">
+                                <button class="action-btn primary" onclick="startPractice(1)">开始练习</button>
+                                <button class="action-btn secondary" onclick="addToBookmark(1)">收藏</button>
+                            </div>
+                        </div>
+                        
+                        <div class="question-item">
+                            <div class="question-header">
+                                <h4 style="color: #222; font-size: 1rem;">三角函数化简</h4>
+                                <span class="question-type">解答题</span>
+                            </div>
+                            <div class="question-meta">
+                                <span class="question-difficulty difficulty-easy">基础</span>
+                                <span style="font-size: 0.8rem; color: #666;">1小时前</span>
+                            </div>
+                            <div class="question-content">
+                                化简：sin²x + cos²x + 2sinxcosx，并求当x=π/4时的值。
+                            </div>
+                            <div class="question-actions">
+                                <button class="action-btn primary" onclick="startPractice(2)">开始练习</button>
+                                <button class="action-btn secondary" onclick="addToBookmark(2)">收藏</button>
+                            </div>
+                        </div>
+                        
+                        <div class="question-item">
+                            <div class="question-header">
+                                <h4 style="color: #222; font-size: 1rem;">数列求和问题</h4>
+                                <span class="question-type">填空题</span>
+                            </div>
+                            <div class="question-meta">
+                                <span class="question-difficulty difficulty-hard">进阶</span>
+                                <span style="font-size: 0.8rem; color: #666;">3小时前</span>
+                            </div>
+                            <div class="question-content">
+                                等差数列{an}中，a₁=3，公差d=2，求前10项的和S₁₀。
+                            </div>
+                            <div class="question-actions">
+                                <button class="action-btn primary" onclick="startPractice(3)">开始练习</button>
+                                <button class="action-btn secondary" onclick="addToBookmark(3)">收藏</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 错题本 -->
+                    <div id="wrong-questions-content" style="display: none;">
+                        <div class="question-item">
+                            <div class="question-header">
+                                <h4 style="color: #222; font-size: 1rem;">解析几何直线方程</h4>
+                                <span class="question-type">选择题</span>
+                            </div>
+                            <div class="question-meta">
+                                <span class="question-difficulty difficulty-medium">中等</span>
+                                <span style="font-size: 0.8rem; color: #f72585;">错误3次</span>
+                            </div>
+                            <div class="question-content">
+                                求过点(1,2)且与直线3x-4y+5=0垂直的直线方程。
+                            </div>
+                            <div class="question-actions">
+                                <button class="action-btn primary" onclick="reviewWrongQuestion(1)">重做</button>
+                                <button class="action-btn warning" onclick="removeFromWrong(1)">移除</button>
+                            </div>
+                        </div>
+                        
+                        <div class="question-item">
+                            <div class="question-header">
+                                <h4 style="color: #222; font-size: 1rem;">概率计算问题</h4>
+                                <span class="question-type">解答题</span>
+                            </div>
+                            <div class="question-meta">
+                                <span class="question-difficulty difficulty-hard">进阶</span>
+                                <span style="font-size: 0.8rem; color: #f72585;">错误2次</span>
+                            </div>
+                            <div class="question-content">
+                                从5个红球、3个白球中随机抽取3个球，求至少抽到1个白球的概率。
+                            </div>
+                            <div class="question-actions">
+                                <button class="action-btn primary" onclick="reviewWrongQuestion(2)">重做</button>
+                                <button class="action-btn warning" onclick="removeFromWrong(2)">移除</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 收藏题目 -->
+                    <div id="bookmarked-content" style="display: none;">
+                        <div class="question-item">
+                            <div class="question-header">
+                                <h4 style="color: #222; font-size: 1rem;">空间几何证明</h4>
+                                <span class="question-type">解答题</span>
+                            </div>
+                            <div class="question-meta">
+                                <span class="question-difficulty difficulty-hard">进阶</span>
+                                <span style="font-size: 0.8rem; color: #666;">已收藏</span>
+                            </div>
+                            <div class="question-content">
+                                在正方体ABCD-A₁B₁C₁D₁中，证明：对角线A₁C垂直于平面AB₁D。
+                            </div>
+                            <div class="question-actions">
+                                <button class="action-btn primary" onclick="startPractice(4)">开始练习</button>
+                                <button class="action-btn warning" onclick="removeBookmark(4)">取消收藏</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 查看更多按钮 -->
+                <button class="control-btn secondary" style="margin-top: 20px;" onclick="window.open('http://127.0.0.1:5500/%E5%85%A8%E9%83%A8%E7%BB%83%E4%B9%A0.html', '_blank')">
+                    <i class="fas fa-external-link-alt"></i>
+                    查看全部练习
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script>
+        
+        // 智能体配置
+        const AI_AGENT_CONFIG = {
+            apiKey: 'pat_F1M3MajAlXBV9aCoN7DWbAeeFaMZ1kP58GjKrLTSdWZkfRUNzq4bgKHuEXaWQE05',
+            agentId: '7584093620417200128',
+            apiEndpoint: 'https://api.coze.cn/v1/chat/completions',
+            useMockMode: false
+        };
+        
+        // 用户学习数据
+        let userStats = {
+            totalQuestions: 156,
+            correctAnswers: 120,
+            wrongAnswers: 36,
+            studyTime: 245,
+            practiceHistory: [],
+            wrongQuestions: [1, 2],
+            bookmarkedQuestions: [4],
+            lastActive: new Date().toISOString()
+        };
+        
+        // 智能体状态
+        let agentState = {
+            isConnected: true,
+            isProcessing: false,
+            messages: [],
+            generatedQuestions: []
+        };
+        
+        // 练习数据
+        const practiceData = {
+            practiceList: [
+                {
+                    id: 1,
+                    title: "函数与导数综合题",
+                    type: "选择题",
+                    difficulty: "medium",
+                    content: "已知函数f(x)=x³-3x+1，求函数在区间[-2,2]上的最大值和最小值。",
+                    timeAgo: "15分钟前",
+                    knowledge: "函数与导数"
+                },
+                {
+                    id: 2,
+                    title: "三角函数化简",
+                    type: "解答题",
+                    difficulty: "easy",
+                    content: "化简：sin²x + cos²x + 2sinxcosx，并求当x=π/4时的值。",
+                    timeAgo: "1小时前",
+                    knowledge: "三角函数"
+                },
+                {
+                    id: 3,
+                    title: "数列求和问题",
+                    type: "填空题",
+                    difficulty: "hard",
+                    content: "等差数列{an}中，a₁=3，公差d=2，求前10项的和S₁₀。",
+                    timeAgo: "3小时前",
+                    knowledge: "数列"
+                }
+            ],
+            wrongQuestions: [
+                {
+                    id: 1,
+                    title: "解析几何直线方程",
+                    type: "选择题",
+                    difficulty: "medium",
+                    content: "求过点(1,2)且与直线3x-4y+5=0垂直的直线方程。",
+                    wrongCount: 3,
+                    knowledge: "解析几何"
+                },
+                {
+                    id: 2,
+                    title: "概率计算问题",
+                    type: "解答题",
+                    difficulty: "hard",
+                    content: "从5个红球、3个白球中随机抽取3个球，求至少抽到1个白球的概率。",
+                    wrongCount: 2,
+                    knowledge: "概率与统计"
+                }
+            ],
+            bookmarkedQuestions: [
+                {
+                    id: 4,
+                    title: "空间几何证明",
+                    type: "解答题",
+                    difficulty: "hard",
+                    content: "在正方体ABCD-A₁B₁C₁D₁中，证明：对角线A₁C垂直于平面AB₁D。",
+                    knowledge: "立体几何"
+                }
+            ]
+        };
+        
+        // 重置相关变量
+        let resetType = ''; // 'stats', 'chat', 'practice', 'all'
+        
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            // 更新统计数据
+            updateUserStats();
+            
+            // 绑定事件
+            bindEvents();
+            
+            // 初始化聊天区域
+            initializeChat();
+            
+            // 加载练习数据
+            loadPracticeData();
+            
+            // 初始化代码高亮
+            if (hljs) {
+                hljs.highlightAll();
+            }
+        });
+        
+        // 更新用户统计数据
+        function updateUserStats() {
+            document.getElementById('total-questions').textContent = userStats.totalQuestions;
+            
+            const correctRate = userStats.totalQuestions > 0 
+                ? Math.round((userStats.correctAnswers / userStats.totalQuestions) * 100) 
+                : 0;
+            document.getElementById('correct-rate').textContent = `${correctRate}%`;
+            
+            document.getElementById('wrong-count').textContent = userStats.wrongQuestions.length;
+            document.getElementById('study-time').textContent = userStats.studyTime;
+        }
+        
+        // 绑定事件
+        function bindEvents() {
+            // 发送消息按钮
+            document.getElementById('send-btn').addEventListener('click', sendMessage);
+            
+            // 消息输入框回车发送
+            document.getElementById('message-input').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+                this.style.height = 'auto';
+                this.style.height = (this.scrollHeight) + 'px';
+            });
+            
+            // 快捷指令按钮
+            document.querySelectorAll('.quick-action-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    if (this.getAttribute('data-action') === 'exam-practice') {
+                        return;
+                    }
+                    const action = this.getAttribute('data-action');
+                    handleQuickAction(action);
+                });
+            });
+            
+            // AI智能组题按钮
+            document.getElementById('generate-btn').addEventListener('click', function() {
+                const knowledge = document.getElementById('knowledge-select').value;
+                const difficulty = document.getElementById('difficulty-select').value;
+                const type = document.getElementById('type-select').value;
+                const count = document.getElementById('count-select').value;
+                const mode = document.getElementById('ai-mode').value;
+                
+                const message = `请为我生成${count}道${getChineseText(difficulty)}${getChineseText(knowledge)}${getChineseText(type)}，推荐模式：${getChineseText(mode)}`;
+                handleUserMessage(message);
+            });
+            
+            // 练习标签切换
+            document.querySelectorAll('.practice-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+                    switchPracticeTab(tabName);
+                });
+            });
+            
+            // 使用全部题目按钮
+            document.getElementById('use-all-btn').addEventListener('click', useAllGeneratedQuestions);
+            
+            // 重置按钮事件绑定
+            bindResetEvents();
+            
+            // 绑定滚动指示器点击事件
+            const indicator = document.getElementById('scroll-indicator');
+            if (indicator) {
+                indicator.addEventListener('click', scrollToBottom);
+            }
+        }
+        
+        // 绑定重置事件
+        function bindResetEvents() {
+            // 重置统计数据
+            document.getElementById('reset-stats-btn').addEventListener('click', function() {
+                showResetModal('stats', '重置统计数据', '确定要重置统计数据吗？这将清除你的总练习题目数、正确率、错题数量和学习时长记录。');
+            });
+            
+            // 清空聊天记录
+            document.getElementById('reset-chat-btn').addEventListener('click', function() {
+                showResetModal('chat', '清空聊天记录', '确定要清空所有聊天记录吗？这将删除你与AI导师的所有对话历史。');
+            });
+            
+            // 清空练习数据
+            document.getElementById('reset-practice-btn').addEventListener('click', function() {
+                showResetModal('practice', '清空练习数据', '确定要清空所有练习数据吗？这将删除练习列表、错题本和收藏题目中的所有记录。');
+            });
+            
+            // 重置全部数据
+            document.getElementById('reset-all-btn').addEventListener('click', function() {
+                showResetModal('all', '重置全部数据', '确定要重置所有数据吗？这将清除：<br>1. 统计数据<br>2. 聊天记录<br>3. 练习数据<br>4. 所有个人设置');
+            });
+            
+            // 取消重置
+            document.getElementById('cancelReset').addEventListener('click', function() {
+                hideResetModal();
+            });
+            
+            // 确认重置
+            document.getElementById('confirmReset').addEventListener('click', function() {
+                executeReset();
+            });
+        }
+        
+        // 显示重置确认弹窗
+        function showResetModal(type, title, text) {
+            resetType = type;
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalText').innerHTML = text;
+            
+            // 根据重置类型调整警告文本
+            let warningText = '';
+            switch(type) {
+                case 'stats':
+                    warningText = '重置后统计数据将归零，但不会影响其他数据。';
+                    break;
+                case 'chat':
+                    warningText = '清空后聊天记录无法恢复，建议先导出重要对话。';
+                    break;
+                case 'practice':
+                    warningText = '清空后所有练习记录、错题和收藏将永久删除。';
+                    break;
+                case 'all':
+                    warningText = '重置后所有数据将永久丢失，此操作不可撤销！';
+                    break;
+            }
+            
+            document.getElementById('modalWarning').innerHTML = 
+                `<i class="fas fa-exclamation-circle"></i> 警告：${warningText}`;
+            
+            document.getElementById('resetModal').style.display = 'flex';
+        }
+        
+        // 隐藏重置弹窗
+        function hideResetModal() {
+            document.getElementById('resetModal').style.display = 'none';
+            resetType = '';
+        }
+        
+        // 执行重置操作
+        async function executeReset() {
+            hideResetModal();
+            
+            // 显示进度弹窗
+            showResetProgress();
+            
+            // 模拟重置进度
+            let progress = 0;
+            const progressInterval = setInterval(() => {
+                progress += 25;
+                updateProgress(progress, getProgressText(progress));
+                
+                if (progress >= 100) {
+                    clearInterval(progressInterval);
+                    
+                    // 根据类型执行重置
+                    switch(resetType) {
+                        case 'stats':
+                            resetStatistics();
+                            break;
+                        case 'chat':
+                            resetChatHistory();
+                            break;
+                        case 'practice':
+                            resetPracticeData();
+                            break;
+                        case 'all':
+                            resetAllData();
+                            break;
+                    }
+                    
+                    // 显示完成提示
+                    setTimeout(() => {
+                        hideResetProgress();
+                        showNotification('重置完成！');
+                    }, 500);
+                }
+            }, 200);
+        }
+        
+        // 重置统计数据
+        function resetStatistics() {
+            userStats = {
+                totalQuestions: 0,
+                correctAnswers: 0,
+                wrongAnswers: 0,
+                studyTime: 0,
+                practiceHistory: [],
+                wrongQuestions: [],
+                bookmarkedQuestions: [],
+                lastActive: new Date().toISOString()
+            };
+            
+            saveUserData();
+            updateUserStats();
+            
+            // 刷新页面显示
+            loadPracticeData();
+        }
+        
+        // 重置聊天记录
+        function resetChatHistory() {
+            agentState.messages = [];
+            document.getElementById('chat-messages').innerHTML = `
+                <div class="message ai">
+                    <strong>你好！我是你的数学AI导师 👋</strong><br><br>
+                    我可以为你：<br>
+                    • <strong>智能组题</strong> - 生成个性化练习题<br>
+                    • <strong>分析薄弱点</strong> - 找出知识盲区<br>
+                    • <strong>定制学习计划</strong> - 规划高效路径<br>
+                    • <strong>解答数学疑问</strong> - 随时答疑解惑<br><br>
+                    告诉我你的需求，或点击下面的快捷指令开始学习！
+                </div>
+            `;
+            
+            localStorage.removeItem('mathChatHistory');
+            
+            // 隐藏可能存在的题目预览
+            document.getElementById('questions-preview').style.display = 'none';
+        }
+        
+        // 重置练习数据
+        function resetPracticeData() {
+            practiceData.practiceList = [];
+            practiceData.wrongQuestions = [];
+            practiceData.bookmarkedQuestions = [];
+            
+            // 更新用户数据
+            userStats.wrongQuestions = [];
+            userStats.bookmarkedQuestions = [];
+            
+            saveUserData();
+            
+            // 刷新显示
+            updatePracticeDisplay();
+            updateUserStats();
+            
+            // 清空练习列表显示
+            const contents = ['practice-list-content', 'wrong-questions-content', 'bookmarked-content'];
+            contents.forEach(contentId => {
+                const element = document.getElementById(contentId);
+                if (element) {
+                    element.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-icon">
+                                <i class="fas fa-inbox"></i>
+                            </div>
+                            <p>暂无数据</p>
+                        </div>
+                    `;
+                }
+            });
+        }
+        
+        // 重置所有数据
+        function resetAllData() {
+            resetStatistics();
+            resetChatHistory();
+            resetPracticeData();
+            
+            // 重置筛选器到默认值
+            document.getElementById('knowledge-select').value = 'all';
+            document.getElementById('difficulty-select').value = 'all';
+            document.getElementById('type-select').value = 'all';
+            document.getElementById('count-select').value = '10';
+            document.getElementById('ai-mode').value = 'weak';
+            
+            // 清空所有本地存储
+            localStorage.clear();
+            
+            // 重置AI生成的题目
+            agentState.generatedQuestions = [];
+        }
+        
+        // 显示重置进度
+        function showResetProgress() {
+            document.getElementById('resetProgressModal').style.display = 'flex';
+            document.getElementById('resetProgress').style.display = 'block';
+        }
+        
+        // 隐藏重置进度
+        function hideResetProgress() {
+            document.getElementById('resetProgressModal').style.display = 'none';
+            document.getElementById('resetProgress').style.display = 'none';
+        }
+        
+        // 更新进度条
+        function updateProgress(percent, text) {
+            const progressFill = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+            
+            if (progressFill) {
+                progressFill.style.width = `${percent}%`;
+            }
+            
+            if (progressText) {
+                progressText.textContent = text;
+            }
+        }
+        
+        // 获取进度文本
+        function getProgressText(percent) {
+            if (percent < 25) return '正在准备重置...';
+            if (percent < 50) return '正在备份数据...';
+            if (percent < 75) return '正在清除数据...';
+            return '正在重新初始化...';
+        }
+        
+        // 获取中文文本
+        function getChineseText(key) {
+            const map = {
+                'all': '全部',
+                'easy': '基础',
+                'medium': '中等',
+                'hard': '进阶',
+                'function': '函数与导数',
+                'trigonometry': '三角函数',
+                'sequence': '数列',
+                'inequality': '不等式',
+                'geometry': '立体几何',
+                'analytic': '解析几何',
+                'probability': '概率与统计',
+                'calculus': '微积分初步',
+                'choice': '选择题',
+                'fill': '填空题',
+                'answer': '解答题',
+                'weak': '薄弱知识点突破',
+                'exam': '高考高频考点',
+                'mistake': '错题重做',
+                'random': '随机挑战',
+                'simulate': '模拟考试'
+            };
+            return map[key] || key;
+        }
+        
+        // 初始化聊天
+        function initializeChat() {
+            loadChatHistory();
+            
+            // 绑定滚动事件
+            const container = document.getElementById('chat-container');
+            if (container) {
+                container.addEventListener('scroll', updateScrollIndicator);
+            }
+            
+            // 初始滚动到底部
+            setTimeout(() => {
+                scrollToBottom();
+                updateScrollIndicator();
+            }, 300);
+        }
+        
+        // 更新滚动指示器状态
+        function updateScrollIndicator() {
+            const container = document.getElementById('chat-container');
+            const indicator = document.getElementById('scroll-indicator');
+            
+            if (!container || !indicator) return;
+            
+            // 计算是否滚动到底部（留20像素的容差）
+            const isAtBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 20;
+            
+            if (isAtBottom) {
+                indicator.classList.add('hidden');
+            } else {
+                indicator.classList.remove('hidden');
+            }
+        }
+        
+        // 发送消息
+        function sendMessage() {
+            const input = document.getElementById('message-input');
+            const message = input.value.trim();
+            
+            if (!message || agentState.isProcessing) return;
+            
+            handleUserMessage(message);
+            input.value = '';
+            input.style.height = 'auto';
+        }
+        
+        // 处理用户消息
+        async function handleUserMessage(message) {
+            addMessageToChat('user', message);
+            
+            agentState.messages.push({
+                role: 'user',
+                content: message,
+                timestamp: new Date().toISOString()
+            });
+            
+            showTypingIndicator();
+            
+            try {
+                const response = await callCozeAPI(message);
+                removeTypingIndicator();
+                
+                addMessageToChat('ai', response.content);
+                
+                agentState.messages.push({
+                    role: 'assistant',
+                    content: response.content,
+                    timestamp: new Date().toISOString()
+                });
+                
+                if (response.questions && response.questions.length > 0) {
+                    displayGeneratedQuestions(response.questions);
+                }
+                
+                saveChatHistory();
+                
+            } catch (error) {
+                removeTypingIndicator();
+                console.error('API调用失败:', error);
+                
+                // 使用模拟响应
+                const mockResponse = generateMockResponse(message);
+                addMessageToChat('ai', mockResponse.content);
+                
+                if (mockResponse.questions && mockResponse.questions.length > 0) {
+                    displayGeneratedQuestions(mockResponse.questions);
+                }
+            }
+        }
+        
+        // 调用扣子API
+        async function callCozeAPI(message) {
+            if (AI_AGENT_CONFIG.useMockMode) {
+                return generateMockResponse(message);
+            }
+            
+            try {
+                const response = await fetch(AI_AGENT_CONFIG.apiEndpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${AI_AGENT_CONFIG.apiKey}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        agent_id: AI_AGENT_CONFIG.agentId,
+                        messages: [{
+                            role: 'user',
+                            content: message
+                        }],
+                        stream: false
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`API响应错误: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                return {
+                    content: data.choices?.[0]?.message?.content || '收到你的消息了，请稍等...',
+                    questions: extractQuestionsFromResponse(data.choices?.[0]?.message?.content || '')
+                };
+                
+            } catch (error) {
+                console.error('API调用失败:', error);
+                throw error;
+            }
+        }
+        
+        // 从响应中提取题目
+        function extractQuestionsFromResponse(content) {
+            const questionPatterns = [
+                /题目\d+:([^]+?)(?=题目\d+:|$)/g,
+                /\d+\.([^]+?)(?=\d+\.|$)/g,
+                /【题目】([^]+?)(?=【题目】|$)/g
+            ];
+            
+            let questions = [];
+            
+            for (const pattern of questionPatterns) {
+                const matches = content.match(pattern);
+                if (matches && matches.length > 0) {
+                    questions = matches.map((match, index) => ({
+                        id: `api_${Date.now()}_${index}`,
+                        content: match.trim(),
+                        difficulty: 'medium',
+                        type: '综合题',
+                        points: 10
+                    }));
+                    break;
+                }
+            }
+            
+            return questions.slice(0, 3);
+        }
+        
+        // 生成模拟响应
+        function generateMockResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            let content = '';
+            let questions = [];
+            
+            if (lowerMessage.includes('基础') || lowerMessage.includes('简单')) {
+                content = '我为你生成了一套基础练习题。这套题目主要考察高中数学的基础概念和计算能力，适合巩固基础知识。\n\n';
+                content += '题目1: 已知二次函数f(x)=x²-4x+3，求函数的顶点坐标和对称轴方程。\n\n';
+                content += '题目2: 计算：sin30° + cos60° + tan45°\n\n';
+                content += '题目3: 解一元二次方程：x²-5x+6=0';
+                questions = generateMockQuestions('easy', 3);
+            } else if (lowerMessage.includes('中等') || lowerMessage.includes('常规')) {
+                content = '我为你准备了一套中等难度的练习题。这些题目需要一定的思考和推理能力，适合提升解题技巧。\n\n';
+                content += '题目1: 已知函数f(x)=ln(x+1)，求f\'(x)并计算f\'(0)的值。\n\n';
+                content += '题目2: 在△ABC中，已知a=3, b=4, ∠C=60°，求c边的长度。\n\n';
+                content += '题目3: 等差数列{an}中，a₃=7, a₇=15，求a₁和公差d。';
+                questions = generateMockQuestions('medium', 3);
+            } else if (lowerMessage.includes('进阶') || lowerMessage.includes('挑战') || lowerMessage.includes('困难')) {
+                content = '这是一套进阶挑战题，题目难度较高，需要综合运用多个知识点。适合想要突破自己的同学。\n\n';
+                content += '题目1: 证明：对于任意x>0，有e^x > 1 + x + x²/2。\n\n';
+                content += '题目2: 求函数f(x)=x³-6x²+9x在区间[0,4]上的最大值和最小值。\n\n';
+                content += '题目3: 已知空间四点A(1,0,0), B(0,1,0), C(0,0,1), D(1,1,1)，求四面体ABCD的体积。';
+                questions = generateMockQuestions('hard', 3);
+            } else if (lowerMessage.includes('薄弱') || lowerMessage.includes('弱点')) {
+                content = '根据你的学习记录，我分析了你的薄弱知识点：\n\n';
+                content += '1. 三角函数公式应用（错误率45%）\n';
+                content += '2. 数列求和技巧（错误率38%）\n';
+                content += '3. 空间几何证明（错误率52%）\n\n';
+                content += '建议学习计划：\n';
+                content += '• 本周重点复习三角函数恒等变换\n';
+                content += '• 每天练习2道数列综合题\n';
+                content += '• 观看空间几何证明专题视频';
+            } else if (lowerMessage.includes('考试') || lowerMessage.includes('模拟')) {
+                content = '现在开始模拟考试练习。请准备好纸笔，在90分钟内完成以下题目：\n\n';
+                content += '一、选择题（每题5分，共30分）\n';
+                content += '1. 函数y=2x-3的图像与x轴的交点坐标是？\n\n';
+                content += '二、填空题（每题5分，共20分）\n';
+                content += '1. 若sinθ=3/5，且θ在第二象限，则cosθ=____\n\n';
+                content += '三、解答题（共50分）\n';
+                content += '1. 已知函数f(x)=x³-3x²+2，求函数的单调区间和极值。';
+                questions = generateMockQuestions('mixed', 5);
+            } else if (lowerMessage.includes('讲解') || lowerMessage.includes('概念')) {
+                content = '我很乐意为您讲解数学概念。请告诉我您想了解的具体知识点，比如：\n\n';
+                content += '• 导数与函数单调性的关系\n';
+                content += '• 三角函数和差化积公式\n';
+                content += '• 空间向量的数量积\n';
+                content += '• 条件概率计算公式\n';
+                content += '• 数列极限的求法\n\n';
+                content += '请选择其中一个知识点，我会详细讲解。';
+            } else {
+                content = `我收到你的消息了："${message}"\n\n作为你的数学AI导师，我可以为你提供个性化的学习建议和题目推荐。`;
+                questions = generateMockQuestions('mixed', 2);
+            }
+            
+            if (questions.length > 0) {
+                content += '\n\n我已经为你生成了练习题，请查看下方的题目预览。';
+                agentState.generatedQuestions = questions;
+            }
+            
+            return { content, questions };
+        }
+        
+        // 生成模拟题目
+        function generateMockQuestions(difficulty, count) {
+            const questions = [];
+            const knowledgeMap = {
+                'function': '函数与导数',
+                'trigonometry': '三角函数',
+                'sequence': '数列',
+                'inequality': '不等式',
+                'geometry': '立体几何',
+                'analytic': '解析几何',
+                'probability': '概率与统计',
+                'calculus': '微积分初步'
+            };
+            
+            const difficulties = difficulty === 'mixed' 
+                ? ['easy', 'medium', 'hard']
+                : [difficulty];
+            
+            const questionTypes = ['选择题', '填空题', '解答题'];
+            const questionExamples = [
+                '已知函数f(x)=x²-2x+1，求f(x)的最小值',
+                '在△ABC中，已知sinA=3/5，cosB=5/13，求sinC的值',
+                '等差数列{an}中，a₁=2，公差d=3，求a₁₀的值',
+                '解不等式：2x²-5x+3>0',
+                '已知正方体ABCD-A₁B₁C₁D₁的棱长为2，求异面直线AB₁与BC₁的距离',
+                '求过点(2,3)且与直线x+y=1垂直的直线方程',
+                '从5个不同的球中任取3个，求取到特定2个球的概率',
+                '求函数f(x)=e^x sinx的导数',
+                '计算定积分：∫₀¹ x² dx',
+                '已知向量a=(1,2,3), b=(4,5,6)，求a·b'
+            ];
+            
+            for (let i = 0; i < count; i++) {
+                const knowledgeKeys = Object.keys(knowledgeMap);
+                const randomKnowledge = knowledgeKeys[Math.floor(Math.random() * knowledgeKeys.length)];
+                const randomDifficulty = difficulties[Math.floor(Math.random() * difficulties.length)];
+                const randomType = questionTypes[Math.floor(Math.random() * questionTypes.length)];
+                
+                const difficultyText = {
+                    'easy': '基础',
+                    'medium': '中等',
+                    'hard': '进阶'
+                }[randomDifficulty];
+                
+                questions.push({
+                    id: `q_${Date.now()}_${i}`,
+                    knowledge: randomKnowledge,
+                    knowledgeText: knowledgeMap[randomKnowledge],
+                    difficulty: randomDifficulty,
+                    difficultyText: difficultyText,
+                    type: randomType,
+                    content: questionExamples[i % questionExamples.length],
+                    answer: '查看解析',
+                    points: (i + 1) * 5
+                });
+            }
+            
+            return questions;
+        }
+        
+        // 处理快捷指令
+        function handleQuickAction(action) {
+            let message = '';
+            
+            switch (action) {
+                case 'generate-easy':
+                    message = '请为我生成一些基础难度的数学练习题';
+                    break;
+                case 'generate-medium':
+                    message = '请为我生成中等难度的数学练习题';
+                    break;
+                case 'generate-hard':
+                    message = '请为我生成进阶挑战难度的数学练习题';
+                    break;
+                case 'analyze-weakness':
+                    message = '请分析一下我的学习薄弱点，并提供改进建议';
+                    break;
+                case 'explain-concept':
+                    message = '请为我讲解导数与函数单调性的关系';
+                    break;
+                default:
+                    message = action;
+            }
+            
+            document.getElementById('message-input').value = message;
+            sendMessage();
+        }
+        
+        // 添加消息到聊天
+        function addMessageToChat(role, content) {
+            const chatMessages = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${role}`;
+            
+            // 限制内容长度，防止消息过长
+            let formattedContent = content;
+            if (content.length > 800) {
+                formattedContent = content.substring(0, 800) + "... [内容过长，已截断]";
+            }
+            
+            formattedContent = formattedContent
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n/g, '<br>')
+                .replace(/\d\.\s/g, '<br>$&');
+            
+            messageDiv.innerHTML = formattedContent;
+            chatMessages.appendChild(messageDiv);
+            
+            // 添加新消息后滚动到底部
+            setTimeout(() => {
+                scrollToBottom();
+                updateScrollIndicator();
+            }, 100);
+        }
+        
+        // 显示正在输入状态
+        function showTypingIndicator() {
+            const chatMessages = document.getElementById('chat-messages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message ai';
+            typingDiv.id = 'typing-indicator';
+            typingDiv.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div style="display: flex; gap: 4px;">
+                        <div style="width: 6px; height: 6px; background: #4361ee; border-radius: 50%; animation: typing 1.4s infinite ease-in-out both;"></div>
+                        <div style="width: 6px; height: 6px; background: #4361ee; border-radius: 50%; animation: typing 1.4s infinite ease-in-out both; animation-delay: 0.2s;"></div>
+                        <div style="width: 6px; height: 6px; background: #4361ee; border-radius: 50%; animation: typing 1.4s infinite ease-in-out both; animation-delay: 0.4s;"></div>
+                    </div>
+                    <span style="color: #666;">AI正在思考...</span>
+                </div>
+                <style>
+                    @keyframes typing {
+                        0%, 60%, 100% { transform: translateY(0); opacity: 0.3; }
+                        30% { transform: translateY(-5px); opacity: 1; }
+                    }
+                </style>
+            `;
+            
+            chatMessages.appendChild(typingDiv);
+            
+            // 显示输入状态时也更新滚动
+            setTimeout(() => {
+                scrollToBottom();
+                updateScrollIndicator();
+            }, 100);
+        }
+        
+        // 移除输入状态
+        function removeTypingIndicator() {
+            const typingIndicator = document.getElementById('typing-indicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+        
+        // 滚动到底部
+        function scrollToBottom() {
+            const container = document.getElementById('chat-container');
+            if (container) {
+                container.scrollTop = container.scrollHeight;
+            }
+        }
+        
+        // 显示生成的题目
+        function displayGeneratedQuestions(questions) {
+            const previewContainer = document.getElementById('questions-preview');
+            const previewGrid = document.getElementById('preview-grid');
+            
+            if (!previewContainer || !previewGrid) return;
+            
+            previewContainer.style.display = 'block';
+            previewGrid.innerHTML = '';
+            
+            questions.forEach((question, index) => {
+                const previewCard = document.createElement('div');
+                previewCard.className = 'preview-card';
+                previewCard.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
+                        <span class="preview-difficulty">${question.difficultyText}</span>
+                        <span style="font-size: 0.8rem; color: #666;">${question.knowledgeText}</span>
+                    </div>
+                    <div class="preview-content">
+                        <strong>题目 ${index + 1}</strong>: ${question.content}
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+                        <span style="font-size: 0.8rem; color: #666;">${question.type} • ${question.points}分</span>
+                        <button class="use-btn" data-question-id="${question.id}" style="width: auto; padding: 8px 16px;">
+                            使用此题
+                        </button>
+                    </div>
+                `;
+                
+                previewGrid.appendChild(previewCard);
+            });
+            
+            // 绑定使用按钮事件
+            document.querySelectorAll('.use-btn[data-question-id]').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const questionId = this.getAttribute('data-question-id');
+                    useGeneratedQuestion(questionId, questions);
+                });
+            });
+            
+            previewContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        // 使用单个生成的题目
+        function useGeneratedQuestion(questionId, questions) {
+            const question = questions.find(q => q.id === questionId);
+            if (question) {
+                // 添加到练习列表
+                addToPracticeList(question);
+                
+                // 显示成功消息
+                addMessageToChat('system', `已将题目添加到练习列表：${question.content.substring(0, 50)}...`);
+                
+                // 更新统计数据
+                userStats.totalQuestions++;
+                updateUserStats();
+                
+                // 保存数据
+                saveUserData();
+                
+                // 显示通知
+                showNotification('题目已添加到练习列表！');
+                
+                // 重新加载练习数据
+                loadPracticeData();
+            }
+        }
+        
+        // 使用所有生成的题目
+        function useAllGeneratedQuestions() {
+            if (agentState.generatedQuestions.length === 0) return;
+            
+            // 将所有题目添加到练习列表
+            agentState.generatedQuestions.forEach(question => {
+                addToPracticeList(question);
+            });
+            
+            // 更新统计数据
+            userStats.totalQuestions += agentState.generatedQuestions.length;
+            updateUserStats();
+            
+            // 显示成功消息
+            addMessageToChat('system', `已将${agentState.generatedQuestions.length}道题目添加到练习列表，可以开始练习了！`);
+            
+            // 保存数据
+            saveUserData();
+            
+            // 显示通知
+            showNotification(`${agentState.generatedQuestions.length}道题目已添加到练习列表！`);
+            
+            // 重新加载练习数据
+            loadPracticeData();
+            
+            // 隐藏预览区域
+            document.getElementById('questions-preview').style.display = 'none';
+        }
+        
+        // 添加到练习列表
+        function addToPracticeList(question) {
+            const newQuestion = {
+                id: Date.now(),
+                title: `${question.knowledgeText}练习题`,
+                type: question.type,
+                difficulty: question.difficulty,
+                content: question.content,
+                timeAgo: "刚刚",
+                knowledge: question.knowledgeText
+            };
+            
+            practiceData.practiceList.unshift(newQuestion);
+        }
+        
+        // 加载练习数据
+        function loadPracticeData() {
+            updatePracticeDisplay();
+        }
+        
+        // 更新练习显示
+        function updatePracticeDisplay() {
+            console.log('练习数据已更新');
+        }
+        
+        // 切换到练习标签
+        function switchPracticeTab(tabName) {
+            document.querySelectorAll('.practice-tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.getAttribute('data-tab') === tabName) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            document.getElementById('practice-list-content').style.display = 'none';
+            document.getElementById('wrong-questions-content').style.display = 'none';
+            document.getElementById('bookmarked-content').style.display = 'none';
+            
+            document.getElementById(`${tabName}-content`).style.display = 'block';
+        }
+        
+        // 开始练习
+        function startPractice(questionId) {
+            window.open(`http://127.0.0.1:5500/%E7%BB%83%E4%B9%A0%E9%A1%B5%E9%9D%A2.html?id=${questionId}`, '_blank');
+        }
+        
+        // 添加到收藏
+        function addToBookmark(questionId) {
+            if (!userStats.bookmarkedQuestions.includes(questionId)) {
+                userStats.bookmarkedQuestions.push(questionId);
+                saveUserData();
+                showNotification('已添加到收藏！');
+            }
+        }
+        
+        // 移除收藏
+        function removeBookmark(questionId) {
+            userStats.bookmarkedQuestions = userStats.bookmarkedQuestions.filter(id => id !== questionId);
+            saveUserData();
+            showNotification('已取消收藏！');
+            loadPracticeData();
+        }
+        
+        // 复习错题
+        function reviewWrongQuestion(questionId) {
+            window.open(`http://127.0.0.1:5500/%E9%87%8D%E5%81%9A%E9%94%99%E9%A2%98.html?id=${questionId}`, '_blank');
+        }
+        
+        // 从错题本移除
+        function removeFromWrong(questionId) {
+            userStats.wrongQuestions = userStats.wrongQuestions.filter(id => id !== questionId);
+            saveUserData();
+            updateUserStats();
+            showNotification('已从错题本移除！');
+            loadPracticeData();
+        }
+        
+        // 显示通知
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: linear-gradient(135deg, #4361ee, #7209b7);
+                color: white;
+                padding: 15px 25px;
+                border-radius: 12px;
+                box-shadow: 0 10px 25px rgba(67, 97, 238, 0.3);
+                z-index: 10000;
+                animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s;
+                font-family: 'Inter', sans-serif;
+                font-weight: 500;
+            `;
+            
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-check-circle" style="font-size: 1.2rem;"></i>
+                    <span>${message}</span>
+                </div>
+                <style>
+                    @keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes fadeOut {
+                        from { opacity: 1; }
+                        to { opacity: 0; }
+                </style>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // 保存聊天历史
+        function saveChatHistory() {
+            try {
+                localStorage.setItem('mathChatHistory', JSON.stringify(agentState.messages));
+            } catch (e) {
+                console.error('保存聊天历史失败:', e);
+            }
+        }
+        
+        // 加载聊天历史
+        function loadChatHistory() {
+            try {
+                const saved = localStorage.getItem('mathChatHistory');
+                if (saved) {
+                    const messages = JSON.parse(saved);
+                    messages.forEach(msg => {
+                        addMessageToChat(msg.role, msg.content);
+                    });
+                    agentState.messages = messages;
+                }
+            } catch (e) {
+                console.error('加载聊天历史失败:', e);
+            }
+        }
+        
+        // 保存用户数据
+        function saveUserData() {
+            try {
+                localStorage.setItem('mathUserStats', JSON.stringify(userStats));
+                localStorage.setItem('mathPracticeData', JSON.stringify(practiceData));
+            } catch (e) {
+                console.error('保存用户数据失败:', e);
+            }
+        }
+        
+        // 加载用户数据
+        function loadUserData() {
+            try {
+                const savedStats = localStorage.getItem('mathUserStats');
+                const savedPractice = localStorage.getItem('mathPracticeData');
+                
+                if (savedStats) {
+                    const data = JSON.parse(savedStats);
+                    userStats = { ...userStats, ...data };
+                    updateUserStats();
+                }
+                
+                if (savedPractice) {
+                    const data = JSON.parse(savedPractice);
+                    Object.assign(practiceData, data);
+                }
+            } catch (e) {
+                console.error('加载用户数据失败:', e);
+            }
+        }
+        
+        // 页面加载时加载用户数据
+        loadUserData();
+    </script>
+</body>
+</html>

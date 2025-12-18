@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学星河 | 轻松一刻</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Fredoka+One&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #f5f7ff 0%, #e3e9ff 100%);
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* 欢乐气泡背景 */
+        .bubbles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .bubble.type-1 {
+            animation: float-1 8s infinite ease-in-out;
+        }
+        
+        .bubble.type-2 {
+            animation: float-2 10s infinite ease-in-out;
+        }
+        
+        .bubble.type-3 {
+            animation: float-3 12s infinite ease-in-out;
+        }
+        
+        @keyframes float-1 {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+        
+        @keyframes float-2 {
+            0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+            33% { transform: translateY(-40px) translateX(20px) rotate(120deg); }
+            66% { transform: translateY(10px) translateX(-20px) rotate(240deg); }
+        }
+        
+        @keyframes float-3 {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-50px) scale(1.2); }
+        }
+        
+        /* 导航栏 */
+        .main-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #ffd166;
+            box-shadow: 0 5px 20px rgba(255, 209, 102, 0.2);
+            padding: 15px 0;
+        }
+        
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+        
+        .logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: #118ab2;
+            font-family: 'Fredoka One', cursive;
+            font-weight: 400;
+            font-size: 1.8rem;
+        }
+        
+        .logo-link i {
+            color: #ef476f;
+            margin-right: 12px;
+            font-size: 2rem;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: #073b4c;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 50px;
+            transition: all 0.3s;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: #fff;
+            background: linear-gradient(90deg, #118ab2, #06d6a0);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(6, 214, 160, 0.3);
+        }
+        
+        .nav-link i {
+            margin-right: 8px;
+        }
+        
+        /* 主内容 */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 120px 30px 50px;
+            min-height: calc(100vh - 100px);
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .page-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3.5rem;
+            background: linear-gradient(90deg, #ef476f, #ffd166);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            text-shadow: 0 5px 10px rgba(239, 71, 111, 0.1);
+        }
+        
+        .page-subtitle {
+            font-size: 1.4rem;
+            color: #073b4c;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+        
+        /* 功能区卡片 */
+        .fun-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .fun-card {
+            background: #fff;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid transparent;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            cursor: pointer; /* 添加鼠标指针 */
+        }
+        
+        .fun-card:hover {
+            transform: translateY(-20px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(239, 71, 111, 0.15);
+            border-color: #ffd166;
+        }
+        
+        .fun-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, #ef476f, #ffd166, #06d6a0, #118ab2);
+        }
+        
+        /* 卡片可点击区域 */
+        .card-clickable {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer; /* 添加鼠标指针 */
+        }
+        
+        .card-header {
+            padding: 30px 30px 20px;
+            background: #fff;
+            text-align: center;
+        }
+        
+        .card-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #ffd166, #ef476f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2.8rem;
+            color: white;
+            box-shadow: 0 10px 20px rgba(239, 71, 111, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .fun-card:hover .card-icon {
+            transform: rotate(15deg) scale(1.1);
+        }
+        
+        .card-title {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #118ab2;
+            margin-bottom: 10px;
+        }
+        
+        .card-subtitle {
+            color: #073b4c;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .card-content {
+            padding: 25px 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card-desc {
+            color: #5a6c7d;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            flex-grow: 1;
+            font-size: 1.05rem;
+        }
+        
+        .card-footer {
+            padding: 20px 30px;
+            border-top: 2px dashed #e3e9ff;
+            text-align: center;
+            cursor: default; /* 按钮区域使用默认指针 */
+        }
+        
+        .fun-btn {
+            padding: 14px 35px;
+            background: linear-gradient(90deg, #06d6a0, #118ab2);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            min-width: 200px;
+            box-shadow: 0 8px 20px rgba(6, 214, 160, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .fun-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 25px rgba(6, 214, 160, 0.4);
+        }
+        
+        .fun-btn:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+        
+        /* 数学游戏区域 */
+        .game-section {
+            background: #fff;
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 50px;
+            border: 3px solid #ffd166;
+            box-shadow: 0 15px 35px rgba(255, 209, 102, 0.2);
+        }
+        
+        .section-title {
+            font-size: 2.3rem;
+            color: #ef476f;
+            margin-bottom: 30px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-family: 'Fredoka One', cursive;
+        }
+        
+        .game-container {
+            background: #f5f7ff;
+            border-radius: 20px;
+            padding: 30px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #118ab2;
+        }
+        
+        .game-start {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .game-title {
+            font-size: 2.5rem;
+            color: #118ab2;
+            margin-bottom: 20px;
+            font-family: 'Fredoka One', cursive;
+        }
+        
+        .game-desc {
+            color: #073b4c;
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+        
+        /* 数学趣闻区域 */
+        .fun-facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .fact-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 30px;
+            border-left: 8px solid #06d6a0;
+            transition: all 0.3s;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer; /* 添加鼠标指针 */
+        }
+        
+        .fact-card:hover {
+            transform: translateY(-10px) rotate(1deg);
+            box-shadow: 0 15px 35px rgba(6, 214, 160, 0.2);
+        }
+        
+        .fact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #06d6a0, #118ab2);
+        }
+        
+        .fact-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 18px;
+            background: rgba(6, 214, 160, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 2.2rem;
+            color: #06d6a0;
+            border: 2px solid #06d6a0;
+        }
+        
+        .fact-title {
+            font-size: 1.6rem;
+            color: #118ab2;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+        
+        .fact-content {
+            color: #5a6c7d;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+        
+        /* 数学名言区域 */
+        .quotes-section {
+            background: #fff;
+            border-radius: 25px;
+            padding: 50px;
+            margin-bottom: 50px;
+            border: 3px solid #ef476f;
+            box-shadow: 0 15px 35px rgba(239, 71, 111, 0.1);
+            text-align: center;
+            position: relative;
+        }
+        
+        .quotes-section::before {
+            content: "\201C";
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 8rem;
+            color: rgba(239, 71, 111, 0.1);
+            font-family: serif;
+        }
+        
+        .quote {
+            font-size: 2rem;
+            color: #073b4c;
+            font-style: italic;
+            margin-bottom: 25px;
+            line-height: 1.5;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .quote-author {
+            font-size: 1.4rem;
+            color: #ef476f;
+            font-weight: 700;
+        }
+        
+        /* 24点游戏样式 */
+        .twenty-four-game {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .game-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .info-item {
+            background: #fff;
+            padding: 20px 30px;
+            border-radius: 15px;
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+            box-shadow: 0 8px 20px rgba(17, 138, 178, 0.1);
+            border: 2px solid #ffd166;
+        }
+        
+        .info-label {
+            color: #5a6c7d;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .info-value {
+            font-size: 2.2rem;
+            color: #118ab2;
+            font-family: 'Fredoka One', cursive;
+        }
+        
+        .numbers-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .number-card {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #118ab2, #06d6a0);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 800;
+            color: white;
+            box-shadow: 0 10px 20px rgba(17, 138, 178, 0.3);
+            user-select: none;
+            transition: all 0.3s;
+            font-family: 'Fredoka One', cursive;
+        }
+        
+        .number-card:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .operations-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .operation-btn {
+            width: 70px;
+            height: 70px;
+            background: #fff;
+            border: 3px solid #ffd166;
+            border-radius: 15px;
+            color: #ef476f;
+            font-size: 2.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 209, 102, 0.2);
+        }
+        
+        .operation-btn:hover {
+            background: #ffd166;
+            transform: scale(1.1) rotate(5deg);
+            color: #fff;
+        }
+        
+        .calculation-area {
+            background: #f5f7ff;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 40px;
+            min-height: 80px;
+            font-size: 1.8rem;
+            color: #073b4c;
+            text-align: center;
+            border: 3px dashed #118ab2;
+            word-break: break-all;
+            font-weight: 600;
+        }
+        
+        .game-controls {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            min-width: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .control-btn.primary {
+            background: linear-gradient(90deg, #ef476f, #ff9e6d);
+            color: white;
+            box-shadow: 0 8px 20px rgba(239, 71, 111, 0.3);
+        }
+        
+        .control-btn.secondary {
+            background: #fff;
+            color: #118ab2;
+            border: 3px solid #118ab2;
+            box-shadow: 0 8px 20px rgba(17, 138, 178, 0.1);
+        }
+        
+        .control-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(239, 71, 111, 0.4);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .fun-cards {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .nav-container {
+                padding: 0 20px;
+            }
+            
+            .nav-menu {
+                gap: 10px;
+            }
+            
+            .nav-link {
+                padding: 8px 15px;
+                font-size: 0.95rem;
+            }
+            
+            .main-content {
+                padding: 110px 20px 40px;
+            }
+            
+            .page-title {
+                font-size: 2.8rem;
+            }
+            
+            .fun-cards {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .game-container {
+                padding: 25px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .fun-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .game-info {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .info-item {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .numbers-container {
+                gap: 15px;
+            }
+            
+            .number-card {
+                width: 85px;
+                height: 85px;
+                font-size: 2.5rem;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .quote {
+                font-size: 1.6rem;
+            }
+            
+            .game-section, .quotes-section {
+                padding: 30px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .page-title {
+                font-size: 2.3rem;
+            }
+            
+            .page-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .fun-card {
+                border-radius: 20px;
+            }
+            
+            .card-header, .card-content, .card-footer {
+                padding: 20px;
+            }
+            
+            .card-title {
+                font-size: 1.6rem;
+            }
+            
+            .numbers-container {
+                gap: 10px;
+            }
+            
+            .number-card {
+                width: 75px;
+                height: 75px;
+                font-size: 2.2rem;
+            }
+            
+            .operation-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 1.8rem;
+            }
+            
+            .calculation-area {
+                font-size: 1.5rem;
+                padding: 20px;
+            }
+            
+            .game-controls {
+                gap: 15px;
+            }
+            
+            .control-btn {
+                min-width: 140px;
+                padding: 12px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 欢乐气泡背景 -->
+    <div class="bubbles-container" id="bubbles-container"></div>
+    
+    <!-- 导航栏 -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo-link">
+                <i class="fas fa-atom"></i>
+                <span>数学星河 · 轻松一刻</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="知识图谱.html" class="nav-link"><i class="fas fa-brain"></i> 知识图谱</a></li>
+                <li><a href="智慧工坊.html" class="nav-link"><i class="fas fa-chart-line"></i> 智慧工坊</a></li>
+                <li><a href="备考冲刺.html" class="nav-link"><i class="fas fa-book"></i> 备考冲刺</a></li>
+                <li><a href="学习社区.html" class="nav-link"><i class="fas fa-users"></i> 社区</a></li>
+                <li><a href="智能题库.html" class="nav-link active"><i class="fas fa-smile"></i> 智能题库</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- 主内容 -->
+    <div class="main-content">
+        <!-- 页面标题 -->
+        <div class="page-header">
+            <h1 class="page-title">数学星河 · 轻松一刻</h1>
+            <p class="page-subtitle">数学原来可以这么好玩！在这里，发现数学的趣味、探索数学的奇妙、享受数学的乐趣！放松心情，开启你的数学欢乐之旅吧！</p>
+        </div>
+        
+        <!-- 功能区卡片 -->
+        <div class="fun-cards">
+            <!-- 数学趣闻 -->
+            <div class="fun-card" data-action="fun-facts">
+                <div class="card-clickable" onclick="showFunFacts()">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h2 class="card-title">数学趣闻</h2>
+                        <p class="card-subtitle">发现数学中的奇妙世界</p>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-desc">你知道数字0的起源吗？圆周率π的小数点后你能背多少位？数学中有哪些有趣的巧合和未解之谜？这里汇集了各种有趣的数学知识和冷知识，让你大开眼界！</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="fun-btn" onclick="showFunFacts()">
+                        <i class="fas fa-search"></i> 探索数学趣闻
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 数学历史 -->
+            <div class="fun-card" data-action="math-history">
+                <div class="card-clickable" onclick="showMathHistory()">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h2 class="card-title">数学历史</h2>
+                        <p class="card-subtitle">与伟大数学家对话</p>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-desc">从欧几里得到高斯，从阿基米德到牛顿，数学的发展史就是一部人类智慧的史诗。了解这些伟大数学家的生平故事和贡献，感受他们对数学的热爱与执着。</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="fun-btn" onclick="showMathHistory()">
+                        <i class="fas fa-user-graduate"></i> 了解数学历史
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 数学游戏 -->
+            <div class="fun-card" data-action="math-game">
+                <div class="card-clickable" onclick="start24Game()">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <h2 class="card-title">数学游戏</h2>
+                        <p class="card-subtitle">边玩边学，其乐无穷</p>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-desc">挑战经典的"24点"游戏，锻炼你的计算能力和逻辑思维。还有数学谜题、数字迷宫等多种有趣的数学游戏等待你的挑战！</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="fun-btn" onclick="start24Game()">
+                        <i class="fas fa-play-circle"></i> 开始游戏
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 数学名言 -->
+            <div class="fun-card" data-action="math-quotes">
+                <div class="card-clickable" onclick="showMathQuotes()">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-quote-right"></i>
+                        </div>
+                        <h2 class="card-title">数学名言</h2>
+                        <p class="card-subtitle">感悟数学的智慧</p>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-desc">"数学是上帝用来书写宇宙的语言。" —— 伽利略。收集了古今中外数学家、哲学家和科学家对数学的精辟见解，每一句都值得深思。</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="fun-btn" onclick="showMathQuotes()">
+                        <i class="fas fa-comment"></i> 查看数学名言
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 数学之美 -->
+            <div class="fun-card" data-action="math-beauty">
+                <div class="card-clickable" onclick="showMathBeauty()">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h2 class="card-title">数学之美</h2>
+                        <p class="card-subtitle">发现数学中的美学</p>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-desc">黄金分割、斐波那契数列、分形几何...数学中蕴含着惊人的美学原理。探索数学与艺术、自然和建筑的奇妙联系，感受数学的视觉魅力。</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="fun-btn" onclick="showMathBeauty()">
+                        <i class="fas fa-palette"></i> 欣赏数学之美
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 数学笑话 -->
+            <div class="fun-card" data-action="math-jokes">
+                <div class="card-clickable" onclick="showMathJokes()">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-laugh"></i>
+                        </div>
+                        <h2 class="card-title">数学笑话</h2>
+                        <p class="card-subtitle">轻松一刻，会心一笑</p>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-desc">为什么数学家不喜欢海边？因为那里有太多的正弦和余弦！收集了各种数学相关的幽默笑话和趣事，让你在紧张的数学学习之余放松心情。</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="fun-btn" onclick="showMathJokes()">
+                        <i class="fas fa-smile"></i> 看看数学笑话
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 24点游戏区域 -->
+        <section class="game-section" id="game-section" style="display: none;">
+            <h2 class="section-title">
+                <i class="fas fa-calculator"></i> 24点游戏挑战
+            </h2>
+            
+            <div class="game-container">
+                <div class="twenty-four-game" id="twenty-four-game">
+                    <!-- 游戏内容将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- 数学趣闻区域 -->
+        <div class="fun-facts" id="fun-facts-section" style="display: none;">
+            <!-- 趣闻内容将通过JavaScript动态生成 -->
+        </div>
+        
+        <!-- 数学名言区域 -->
+        <section class="quotes-section" id="quotes-section" style="display: none;">
+            <!-- 名言内容将通过JavaScript动态生成 -->
+        </section>
+    </div>
+    
+    <script>
+        // 初始化欢乐气泡背景
+        function createBubbles() {
+            const container = document.getElementById('bubbles-container');
+            const bubbleCount = 30;
+            
+            for (let i = 0; i < bubbleCount; i++) {
+                const bubble = document.createElement('div');
+                bubble.classList.add('bubble');
+                
+                const size = Math.random() * 80 + 20;
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const bubbleType = Math.floor(Math.random() * 3) + 1;
+                bubble.classList.add(`type-${bubbleType}`);
+                
+                bubble.style.left = `${x}%`;
+                bubble.style.top = `${y}%`;
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                
+                // 随机颜色
+                const colors = [
+                    'rgba(255, 209, 102, 0.6)',
+                    'rgba(239, 71, 111, 0.6)',
+                    'rgba(6, 214, 160, 0.6)',
+                    'rgba(17, 138, 178, 0.6)',
+                    'rgba(255, 158, 109, 0.6)'
+                ];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                bubble.style.backgroundColor = randomColor;
+                
+                const delay = Math.random() * 5;
+                bubble.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(bubble);
+            }
+        }
+        
+        // 数学趣闻数据
+        const funFacts = [
+            {
+                title: "数字0的起源",
+                content: "数字0的概念最早出现在古印度，大约在公元5世纪。印度数学家将0作为占位符使用，后来通过阿拉伯数学家传播到欧洲。0的引入彻底改变了数学计算方式。",
+                icon: "0"
+            },
+            {
+                title: "圆周率π的奇妙",
+                content: "圆周率π是一个无限不循环小数。截至2025年，人类已经计算到π的小数点后100万亿位。有趣的是，π的前几位数字314159出现在很多意想不到的地方。",
+                icon: "π"
+            },
+            {
+                title: "斐波那契数列",
+                content: "斐波那契数列中每个数字都是前两个数字之和：0, 1, 1, 2, 3, 5, 8, 13...这个数列在自然界中随处可见，如向日葵的种子排列、松果的鳞片等。",
+                icon: "∑"
+            },
+            {
+                title: "哥德巴赫猜想",
+                content: "1742年提出的哥德巴赫猜想：任何一个大于2的偶数都可以表示为两个质数之和。虽然对非常大的数字已验证成立，但至今尚未被完全证明。",
+                icon: "✓"
+            },
+            {
+                title: "莫比乌斯环",
+                content: "莫比乌斯环只有一个面和一个边，如果你沿着环走一圈，会回到起点但方向相反。这个拓扑学概念在艺术和工程中有很多有趣的应用。",
+                icon: "∞"
+            },
+            {
+                title: "四色定理",
+                content: "任何地图只需四种颜色就能确保相邻区域颜色不同。这个定理在1976年通过计算机辅助证明，是第一个主要依靠计算机证明的重要数学定理。",
+                icon: "■"
+            }
+        ];
+        
+        // 数学名言数据
+        const mathQuotes = [
+            {
+                quote: "数学是上帝用来书写宇宙的语言。",
+                author: "伽利略·伽利莱"
+            },
+            {
+                quote: "数学不是关于数字、方程、计算或算法，而是关于理解。",
+                author: "威廉·保罗·瑟斯顿"
+            },
+            {
+                quote: "数学是科学的皇后，算术是数学的皇后。",
+                author: "卡尔·弗里德里希·高斯"
+            },
+            {
+                quote: "纯粹数学，就其本质而言，是逻辑思想的诗篇。",
+                author: "阿尔伯特·爱因斯坦"
+            },
+            {
+                quote: "数学中最重要的不是公式，而是概念。",
+                author: "亨利·庞加莱"
+            },
+            {
+                quote: "数学的美在于它的简洁和深刻。",
+                author: "伯特兰·罗素"
+            }
+        ];
+        
+        // 数学历史人物数据
+        const mathHistorians = [
+            {
+                name: "欧几里得",
+                period: "约公元前300年",
+                achievement: "几何学之父，《几何原本》作者",
+                story: "欧几里得是古希腊数学家，被称为几何学之父。他的《几何原本》是历史上最成功的教科书之一，使用了2000多年。"
+            },
+            {
+                name: "阿基米德",
+                period: "公元前287-212年",
+                achievement: "发现浮力原理，计算圆周率",
+                story: "阿基米德是古希腊数学家、物理学家和工程师。他在洗澡时发现浮力原理，兴奋地大喊'尤里卡！'（我发现了！）。"
+            },
+            {
+                name: "刘徽",
+                period: "约公元3世纪",
+                achievement: "中国古代数学家，提出割圆术",
+                story: "刘徽是中国魏晋时期的数学家，他提出的'割圆术'为计算圆周率提供了科学方法，计算出π≈3.1416。"
+            },
+            {
+                name: "祖冲之",
+                period: "公元429-500年",
+                achievement: "精确计算圆周率到小数点后7位",
+                story: "祖冲之是中国南北朝时期数学家，他计算出圆周率在3.1415926和3.1415927之间，这一记录保持了近1000年。"
+            },
+            {
+                name: "牛顿",
+                period: "1643-1727年",
+                achievement: "微积分发明者之一，万有引力定律",
+                story: "艾萨克·牛顿在躲避瘟疫期间，在家乡的果园里看到苹果落地，启发他思考万有引力，并独立发明了微积分。"
+            },
+            {
+                name: "高斯",
+                period: "1777-1855年",
+                achievement: "数学王子，数论、几何、分析",
+                story: "卡尔·弗里德里希·高斯是德国数学家，他在3岁时就能纠正父亲工资单上的错误，被称为'数学王子'。"
+            }
+        ];
+        
+        // 24点游戏相关变量
+        let gameNumbers = [];
+        let gameScore = 0;
+        let gameTime = 0;
+        let gameTimer = null;
+        let currentExpression = "";
+        
+        // 显示数学趣闻
+        function showFunFacts() {
+            // 隐藏其他部分
+            document.getElementById('game-section').style.display = 'none';
+            document.getElementById('quotes-section').style.display = 'none';
+            
+            const section = document.getElementById('fun-facts-section');
+            
+            let html = '';
+            funFacts.forEach((fact, index) => {
+                html += `
+                    <div class="fact-card" onclick="showNextFunFact(${index})">
+                        <div class="fact-icon">${fact.icon}</div>
+                        <h3 class="fact-title">${fact.title}</h3>
+                        <p class="fact-content">${fact.content}</p>
+                    </div>
+                `;
+            });
+            
+            section.innerHTML = html;
+            section.style.display = 'grid';
+            
+            // 滚动到该区域
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        
+        // 显示下一个趣闻（点击趣闻卡片时）
+        function showNextFunFact(currentIndex) {
+            const factCards = document.querySelectorAll('.fact-card');
+            const nextIndex = (currentIndex + 1) % funFacts.length;
+            const fact = funFacts[nextIndex];
+            
+            factCards[currentIndex].innerHTML = `
+                <div class="fact-icon">${fact.icon}</div>
+                <h3 class="fact-title">${fact.title}</h3>
+                <p class="fact-content">${fact.content}</p>
+            `;
+            
+            // 更新点击事件
+            factCards[currentIndex].setAttribute('onclick', `showNextFunFact(${nextIndex})`);
+        }
+        
+        // 显示数学历史
+        function showMathHistory() {
+            // 隐藏其他部分
+            document.getElementById('game-section').style.display = 'none';
+            document.getElementById('quotes-section').style.display = 'none';
+            
+            const section = document.getElementById('fun-facts-section');
+            
+            let html = '';
+            mathHistorians.forEach((historian, index) => {
+                html += `
+                    <div class="fact-card" onclick="showNextHistorian(${index})">
+                        <div class="fact-icon">${historian.name.charAt(0)}</div>
+                        <h3 class="fact-title">${historian.name}</h3>
+                        <p class="fact-content">
+                            <strong>活跃时期：</strong>${historian.period}<br>
+                            <strong>主要成就：</strong>${historian.achievement}<br><br>
+                            ${historian.story}
+                        </p>
+                    </div>
+                `;
+            });
+            
+            section.innerHTML = html;
+            section.style.display = 'grid';
+            
+            // 滚动到该区域
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        
+        // 显示下一个历史人物（点击历史卡片时）
+        function showNextHistorian(currentIndex) {
+            const factCards = document.querySelectorAll('.fact-card');
+            const nextIndex = (currentIndex + 1) % mathHistorians.length;
+            const historian = mathHistorians[nextIndex];
+            
+            factCards[currentIndex].innerHTML = `
+                <div class="fact-icon">${historian.name.charAt(0)}</div>
+                <h3 class="fact-title">${historian.name}</h3>
+                <p class="fact-content">
+                    <strong>活跃时期：</strong>${historian.period}<br>
+                    <strong>主要成就：</strong>${historian.achievement}<br><br>
+                    ${historian.story}
+                </p>
+            `;
+            
+            // 更新点击事件
+            factCards[currentIndex].setAttribute('onclick', `showNextHistorian(${nextIndex})`);
+        }
+        
+        // 显示数学名言
+        function showMathQuotes() {
+            // 隐藏其他部分
+            document.getElementById('game-section').style.display = 'none';
+            document.getElementById('fun-facts-section').style.display = 'none';
+            
+            const section = document.getElementById('quotes-section');
+            
+            // 随机选择一句名言
+            const randomIndex = Math.floor(Math.random() * mathQuotes.length);
+            const quote = mathQuotes[randomIndex];
+            
+            let html = `
+                <div class="quote">"${quote.quote}"</div>
+                <div class="quote-author">—— ${quote.author}</div>
+                <div style="margin-top: 30px;">
+                    <button class="fun-btn" onclick="showNextQuote()">
+                        <i class="fas fa-redo"></i> 下一句名言
+                    </button>
+                </div>
+            `;
+            
+            section.innerHTML = html;
+            section.style.display = 'block';
+            
+            // 滚动到该区域
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        
+        // 显示下一句名言
+        function showNextQuote() {
+            const section = document.getElementById('quotes-section');
+            let currentIndex = 0;
+            
+            // 找到当前显示的引用的索引
+            const currentQuote = section.querySelector('.quote').textContent.replace(/"/g, '');
+            for (let i = 0; i < mathQuotes.length; i++) {
+                if (mathQuotes[i].quote === currentQuote) {
+                    currentIndex = i;
+                    break;
+                }
+            }
+            
+            // 获取下一句（循环）
+            const nextIndex = (currentIndex + 1) % mathQuotes.length;
+            const quote = mathQuotes[nextIndex];
+            
+            section.innerHTML = `
+                <div class="quote">"${quote.quote}"</div>
+                <div class="quote-author">—— ${quote.author}</div>
+                <div style="margin-top: 30px;">
+                    <button class="fun-btn" onclick="showNextQuote()">
+                        <i class="fas fa-redo"></i> 下一句名言
+                    </button>
+                </div>
+            `;
+        }
+        
+        // 显示数学之美
+        function showMathBeauty() {
+            // 隐藏其他部分
+            document.getElementById('game-section').style.display = 'none';
+            document.getElementById('quotes-section').style.display = 'none';
+            
+            const section = document.getElementById('fun-facts-section');
+            
+            const mathBeautyFacts = [
+                {
+                    title: "黄金分割",
+                    content: "黄金分割比例约等于1.618，被认为是美学上最理想的比例。从帕特农神庙到蒙娜丽莎，从贝壳螺旋到银河系旋臂，黄金分割无处不在。",
+                    icon: "φ"
+                },
+                {
+                    title: "斐波那契螺旋",
+                    content: "将斐波那契数列中的正方形按顺序排列，连接四分之一圆弧，就形成了美丽的斐波那契螺旋。这种螺旋在自然界中随处可见。",
+                    icon: "🌀"
+                },
+                {
+                    title: "分形几何",
+                    content: "分形是自相似的几何形状，无论放大多少倍，都能看到相似的图案。曼德博集合是最著名的分形之一，具有无限的复杂性。",
+                    icon: "❄"
+                },
+                {
+                    title: "对称之美",
+                    content: "对称是数学和美学中的重要概念。从雪花到蝴蝶翅膀，从建筑到艺术，对称赋予了事物和谐与平衡的美感。",
+                    icon: "⚖"
+                },
+                {
+                    title: "欧拉公式",
+                    content: "欧拉公式 e^(iπ) + 1 = 0 被称为数学中最美的公式，因为它将五个最重要的数学常数连接在一起：e, i, π, 1, 0。",
+                    icon: "e"
+                },
+                {
+                    title: "数学与音乐",
+                    content: "音乐与数学密切相关。音阶的频率比、和弦的构成、节拍的划分都遵循数学规律。巴赫的作品中充满了数学的对称和模式。",
+                    icon: "♪"
+                }
+            ];
+            
+            let html = '';
+            mathBeautyFacts.forEach((fact, index) => {
+                html += `
+                    <div class="fact-card" onclick="showNextMathBeauty(${index})">
+                        <div class="fact-icon">${fact.icon}</div>
+                        <h3 class="fact-title">${fact.title}</h3>
+                        <p class="fact-content">${fact.content}</p>
+                    </div>
+                `;
+            });
+            
+            section.innerHTML = html;
+            section.style.display = 'grid';
+            
+            // 滚动到该区域
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        
+        // 显示下一个数学之美（点击卡片时）
+        function showNextMathBeauty(currentIndex) {
+            const mathBeautyFacts = [
+                {
+                    title: "黄金分割",
+                    content: "黄金分割比例约等于1.618，被认为是美学上最理想的比例。从帕特农神庙到蒙娜丽莎，从贝壳螺旋到银河系旋臂，黄金分割无处不在。",
+                    icon: "φ"
+                },
+                {
+                    title: "斐波那契螺旋",
+                    content: "将斐波那契数列中的正方形按顺序排列，连接四分之一圆弧，就形成了美丽的斐波那契螺旋。这种螺旋在自然界中随处可见。",
+                    icon: "🌀"
+                },
+                {
+                    title: "分形几何",
+                    content: "分形是自相似的几何形状，无论放大多少倍，都能看到相似的图案。曼德博集合是最著名的分形之一，具有无限的复杂性。",
+                    icon: "❄"
+                },
+                {
+                    title: "对称之美",
+                    content: "对称是数学和美学中的重要概念。从雪花到蝴蝶翅膀，从建筑到艺术，对称赋予了事物和谐与平衡的美感。",
+                    icon: "⚖"
+                },
+                {
+                    title: "欧拉公式",
+                    content: "欧拉公式 e^(iπ) + 1 = 0 被称为数学中最美的公式，因为它将五个最重要的数学常数连接在一起：e, i, π, 1, 0。",
+                    icon: "e"
+                },
+                {
+                    title: "数学与音乐",
+                    content: "音乐与数学密切相关。音阶的频率比、和弦的构成、节拍的划分都遵循数学规律。巴赫的作品中充满了数学的对称和模式。",
+                    icon: "♪"
+                }
+            ];
+            
+            const factCards = document.querySelectorAll('.fact-card');
+            const nextIndex = (currentIndex + 1) % mathBeautyFacts.length;
+            const fact = mathBeautyFacts[nextIndex];
+            
+            factCards[currentIndex].innerHTML = `
+                <div class="fact-icon">${fact.icon}</div>
+                <h3 class="fact-title">${fact.title}</h3>
+                <p class="fact-content">${fact.content}</p>
+            `;
+            
+            // 更新点击事件
+            factCards[currentIndex].setAttribute('onclick', `showNextMathBeauty(${nextIndex})`);
+        }
+        
+        // 显示数学笑话
+        function showMathJokes() {
+            // 隐藏其他部分
+            document.getElementById('game-section').style.display = 'none';
+            document.getElementById('quotes-section').style.display = 'none';
+            
+            const section = document.getElementById('fun-facts-section');
+            
+            const mathJokes = [
+                {
+                    title: "为什么数学家不喜欢海边？",
+                    content: "因为那里有太多的正弦和余弦！",
+                    icon: "😄"
+                },
+                {
+                    title: "平行线有什么共同点？",
+                    content: "它们永远不会有共同点！",
+                    icon: "📐"
+                },
+                {
+                    title: "为什么7吃了9？",
+                    content: "因为7 ate(8) 9！",
+                    icon: "7"
+                },
+                {
+                    title: "数学家的酒会",
+                    content: "一个数学家、一个物理学家和一个工程师参加酒会。数学家说：'我注意到这里至少有一个人说谎。' 物理学家说：'我注意到这里至少有两个人说谎。' 工程师说：'我注意到这里有三个人说谎。'",
+                    icon: "🥂"
+                },
+                {
+                    title: "无穷大旅馆",
+                    content: "希尔伯特旅馆有无穷多个房间，全部住满了。又来了一位新客人。经理说：'没问题，我让1号房的客人搬到2号房，2号房搬到3号房...这样1号房就空出来了。'",
+                    icon: "🏨"
+                },
+                {
+                    title: "数学家的浪漫",
+                    content: "数学家的情书：'我对你的爱就像一个收敛数列，无限趋近于无穷大。'",
+                    icon: "❤"
+                }
+            ];
+            
+            let html = '';
+            mathJokes.forEach((joke, index) => {
+                html += `
+                    <div class="fact-card" onclick="showNextMathJoke(${index})">
+                        <div class="fact-icon">${joke.icon}</div>
+                        <h3 class="fact-title">${joke.title}</h3>
+                        <p class="fact-content">${joke.content}</p>
+                    </div>
+                `;
+            });
+            
+            section.innerHTML = html;
+            section.style.display = 'grid';
+            
+            // 滚动到该区域
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        
+        // 显示下一个数学笑话（点击卡片时）
+        function showNextMathJoke(currentIndex) {
+            const mathJokes = [
+                {
+                    title: "为什么数学家不喜欢海边？",
+                    content: "因为那里有太多的正弦和余弦！",
+                    icon: "😄"
+                },
+                {
+                    title: "平行线有什么共同点？",
+                    content: "它们永远不会有共同点！",
+                    icon: "📐"
+                },
+                {
+                    title: "为什么7吃了9？",
+                    content: "因为7 ate(8) 9！",
+                    icon: "7"
+                },
+                {
+                    title: "数学家的酒会",
+                    content: "一个数学家、一个物理学家和一个工程师参加酒会。数学家说：'我注意到这里至少有一个人说谎。' 物理学家说：'我注意到这里至少有两个人说谎。' 工程师说：'我注意到这里有三个人说谎。'",
+                    icon: "🥂"
+                },
+                {
+                    title: "无穷大旅馆",
+                    content: "希尔伯特旅馆有无穷多个房间，全部住满了。又来了一位新客人。经理说：'没问题，我让1号房的客人搬到2号房，2号房搬到3号房...这样1号房就空出来了。'",
+                    icon: "🏨"
+                },
+                {
+                    title: "数学家的浪漫",
+                    content: "数学家的情书：'我对你的爱就像一个收敛数列，无限趋近于无穷大。'",
+                    icon: "❤"
+                }
+            ];
+            
+            const factCards = document.querySelectorAll('.fact-card');
+            const nextIndex = (currentIndex + 1) % mathJokes.length;
+            const joke = mathJokes[nextIndex];
+            
+            factCards[currentIndex].innerHTML = `
+                <div class="fact-icon">${joke.icon}</div>
+                <h3 class="fact-title">${joke.title}</h3>
+                <p class="fact-content">${joke.content}</p>
+            `;
+            
+            // 更新点击事件
+            factCards[currentIndex].setAttribute('onclick', `showNextMathJoke(${nextIndex})`);
+        }
+        
+        // 开始24点游戏
+        function start24Game() {
+            // 隐藏其他部分
+            document.getElementById('fun-facts-section').style.display = 'none';
+            document.getElementById('quotes-section').style.display = 'none';
+            
+            const section = document.getElementById('game-section');
+            const gameContainer = document.getElementById('twenty-four-game');
+            
+            // 初始化游戏
+            reset24Game();
+            
+            let html = `
+                <div class="game-info">
+                    <div class="info-item">
+                        <div class="info-label">得分</div>
+                        <div class="info-value" id="game-score">${gameScore}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">时间</div>
+                        <div class="info-value" id="game-time">${formatTime(gameTime)}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">剩余题目</div>
+                        <div class="info-value" id="game-remaining">10</div>
+                    </div>
+                </div>
+                
+                <div class="numbers-container" id="numbers-container">
+                    ${gameNumbers.map(num => `<div class="number-card">${num}</div>`).join('')}
+                </div>
+                
+                <div class="operations-container">
+                    <button class="operation-btn" onclick="addToExpression('+')">+</button>
+                    <button class="operation-btn" onclick="addToExpression('-')">-</button>
+                    <button class="operation-btn" onclick="addToExpression('×')">×</button>
+                    <button class="operation-btn" onclick="addToExpression('÷')">÷</button>
+                    <button class="operation-btn" onclick="addToExpression('(')">(</button>
+                    <button class="operation-btn" onclick="addToExpression(')')">)</button>
+                    <button class="operation-btn" onclick="clearExpression()">C</button>
+                </div>
+                
+                <div class="calculation-area" id="calculation-area">
+                    输入你的计算表达式...
+                </div>
+                
+                <div class="game-controls">
+                    <button class="control-btn primary" onclick="check24Solution()">
+                        <i class="fas fa-check"></i> 提交答案
+                    </button>
+                    <button class="control-btn secondary" onclick="generateNewNumbers()">
+                        <i class="fas fa-redo"></i> 换一组数字
+                    </button>
+                    <button class="control-btn secondary" onclick="show24Solution()">
+                        <i class="fas fa-lightbulb"></i> 显示答案
+                    </button>
+                </div>
+            `;
+            
+            gameContainer.innerHTML = html;
+            section.style.display = 'block';
+            
+            // 启动计时器
+            startGameTimer();
+            
+            // 滚动到游戏区域
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        
+        // 重置24点游戏
+        function reset24Game() {
+            gameScore = 0;
+            gameTime = 0;
+            currentExpression = "";
+            generateNewNumbers();
+        }
+        
+        // 生成新的4个数字
+        function generateNewNumbers() {
+            gameNumbers = [];
+            for (let i = 0; i < 4; i++) {
+                // 生成1-13之间的数字（扑克牌点数）
+                gameNumbers.push(Math.floor(Math.random() * 13) + 1);
+            }
+            
+            // 更新显示
+            const numbersContainer = document.getElementById('numbers-container');
+            if (numbersContainer) {
+                numbersContainer.innerHTML = gameNumbers.map(num => `<div class="number-card">${num}</div>`).join('');
+            }
+            
+            // 清空表达式
+            clearExpression();
+        }
+        
+        // 添加字符到表达式
+        function addToExpression(char) {
+            const calculationArea = document.getElementById('calculation-area');
+            if (!calculationArea) return;
+            
+            currentExpression += char;
+            calculationArea.textContent = currentExpression || "输入你的计算表达式...";
+        }
+        
+        // 清空表达式
+        function clearExpression() {
+            currentExpression = "";
+            const calculationArea = document.getElementById('calculation-area');
+            if (calculationArea) {
+                calculationArea.textContent = "输入你的计算表达式...";
+            }
+        }
+        
+        // 检查24点解
+        function check24Solution() {
+            const calculationArea = document.getElementById('calculation-area');
+            if (!calculationArea) return;
+            
+            if (!currentExpression) {
+                calculationArea.textContent = "请先输入计算表达式！";
+                calculationArea.style.color = "#ef476f";
+                setTimeout(() => {
+                    calculationArea.style.color = "#073b4c";
+                    calculationArea.textContent = "输入你的计算表达式...";
+                }, 2000);
+                return;
+            }
+            
+            try {
+                // 替换数学符号
+                let expr = currentExpression
+                    .replace(/×/g, '*')
+                    .replace(/÷/g, '/');
+                
+                // 检查是否使用了所有数字且只使用了一次
+                const usedNumbers = [];
+                const exprNumbers = expr.match(/\d+/g);
+                
+                if (!exprNumbers || exprNumbers.length !== 4) {
+                    calculationArea.textContent = "必须使用所有4个数字，且每个数字只能使用一次！";
+                    calculationArea.style.color = "#ef476f";
+                    return;
+                }
+                
+                // 检查使用的数字是否与给定的匹配
+                const sortedGiven = [...gameNumbers].sort((a, b) => a - b);
+                const sortedUsed = exprNumbers.map(n => parseInt(n)).sort((a, b) => a - b);
+                
+                let match = true;
+                for (let i = 0; i < 4; i++) {
+                    if (sortedGiven[i] !== sortedUsed[i]) {
+                        match = false;
+                        break;
+                    }
+                }
+                
+                if (!match) {
+                    calculationArea.textContent = "只能使用给定的4个数字！";
+                    calculationArea.style.color = "#ef476f";
+                    return;
+                }
+                
+                // 计算表达式
+                const result = eval(expr);
+                
+                if (Math.abs(result - 24) < 0.0001) { // 考虑浮点误差
+                    // 答案正确
+                    gameScore += 10;
+                    updateGameInfo();
+                    
+                    calculationArea.textContent = `正确！${currentExpression} = 24`;
+                    calculationArea.style.color = "#06d6a0";
+                    
+                    // 延迟后生成新题目
+                    setTimeout(() => {
+                        generateNewNumbers();
+                        calculationArea.style.color = "#073b4c";
+                    }, 1500);
+                } else {
+                    calculationArea.textContent = `错误！${currentExpression} = ${result.toFixed(2)}，不等于24`;
+                    calculationArea.style.color = "#ef476f";
+                }
+            } catch (error) {
+                calculationArea.textContent = "表达式无效，请检查！";
+                calculationArea.style.color = "#ef476f";
+            }
+        }
+        
+        // 显示24点答案
+        function show24Solution() {
+            // 这里可以提供一个示例解
+            // 注意：实际上应该有一个算法来找到所有可能的解
+            // 这里只提供一个简单的示例
+            
+            const solutions = find24Solutions(gameNumbers);
+            const calculationArea = document.getElementById('calculation-area');
+            
+            if (solutions.length > 0) {
+                calculationArea.textContent = `可能的解：${solutions[0]}`;
+                calculationArea.style.color = "#118ab2";
+            } else {
+                calculationArea.textContent = "这组数字可能无解，尝试换一组数字吧！";
+                calculationArea.style.color = "#ff9e6d";
+            }
+        }
+        
+        // 查找24点解（简化版）
+        function find24Solutions(numbers) {
+            // 这是一个简化的24点求解器
+            // 实际应用中应该使用更完整的算法
+            
+            const solutions = [];
+            const ops = ['+', '-', '*', '/'];
+            
+            // 尝试一些常见的模式
+            const [a, b, c, d] = numbers;
+            
+            // 模式: (a op b) op (c op d)
+            for (let op1 of ops) {
+                for (let op2 of ops) {
+                    for (let op3 of ops) {
+                        try {
+                            const expr1 = `(${a} ${op1} ${b}) ${op2} (${c} ${op3} ${d})`;
+                            const result1 = eval(expr1.replace(/÷/g, '/').replace(/×/g, '*'));
+                            if (Math.abs(result1 - 24) < 0.0001) {
+                                solutions.push(expr1.replace(/\*/g, '×').replace(/\//g, '÷'));
+                            }
+                        } catch (e) {}
+                    }
+                }
+            }
+            
+            // 模式: ((a op b) op c) op d
+            for (let op1 of ops) {
+                for (let op2 of ops) {
+                    for (let op3 of ops) {
+                        try {
+                            const expr2 = `((${a} ${op1} ${b}) ${op2} ${c}) ${op3} ${d}`;
+                            const result2 = eval(expr2.replace(/÷/g, '/').replace(/×/g, '*'));
+                            if (Math.abs(result2 - 24) < 0.0001) {
+                                solutions.push(expr2.replace(/\*/g, '×').replace(/\//g, '÷'));
+                            }
+                        } catch (e) {}
+                    }
+                }
+            }
+            
+            return solutions.slice(0, 3); // 返回前3个解
+        }
+        
+        // 启动游戏计时器
+        function startGameTimer() {
+            if (gameTimer) clearInterval(gameTimer);
+            
+            gameTimer = setInterval(() => {
+                gameTime++;
+                updateGameInfo();
+            }, 1000);
+        }
+        
+        // 更新游戏信息显示
+        function updateGameInfo() {
+            const scoreElement = document.getElementById('game-score');
+            const timeElement = document.getElementById('game-time');
+            
+            if (scoreElement) scoreElement.textContent = gameScore;
+            if (timeElement) timeElement.textContent = formatTime(gameTime);
+        }
+        
+        // 格式化时间显示
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化欢乐气泡背景
+            createBubbles();
+            
+            // 默认显示数学趣闻
+            showFunFacts();
+            
+            // 添加卡片悬停效果
+            const cards = document.querySelectorAll('.fun-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    const icon = this.querySelector('.card-icon');
+                    icon.style.transform = 'rotate(15deg) scale(1.1)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    const icon = this.querySelector('.card-icon');
+                    icon.style.transform = 'rotate(0) scale(1)';
+                });
+            });
+            
+            // 防止按钮点击事件冒泡到卡片点击事件
+            const buttons = document.querySelectorAll('.fun-btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation(); // 阻止事件冒泡
+                });
+            });
+            
+            // 为卡片可点击区域添加点击效果
+            const clickableAreas = document.querySelectorAll('.card-clickable');
+            clickableAreas.forEach(area => {
+                area.addEventListener('click', function(e) {
+                    // 添加点击效果
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
